@@ -398,51 +398,15 @@ footer{
       precioBase: 550000,
       imagen: "img/rtx-3050-6gb.webp",
       especificaciones: {
-        descripcion: "La ASUS Dual GeForce RTX 3050 6GB OC es una placa de video compacta y eficiente, ideal para gaming en resolución alta y tareas multimedia. Su arquitectura optimizada permite un rendimiento sólido, mientras que su diseño de doble ventilador asegura una buena disipación. Ofrece compatibilidad con múltiples salidas de video y soporte para resoluciones hasta 8K.",
-        loQueTenesQueSaber: [
-          ["Memoria VRAM", "6 GB"],
-          ["Tipo de Memoria", "GDDR6"],
+        descripcion: "Placa compacta y de bajo consumo con doble ventilador, ideal para gaming en 1080p y uso diario.",
+        principales: [
+          ["Memoria", "6 GB GDDR6 (96 bits)"],
           ["Núcleos CUDA", "2304"],
-          ["Frecuencia de Reloj", "1537 MHz"],
-          ["Tamaño", "201 x 120 x 37 mm"],
-          ["Puertos de Video", "1x DVI-D, 1x HDMI 2.1, 1x DisplayPort 1.4a"],
-          ["Versión PCIe", "PCIe 4.0"],
-          ["Bits", "96 bits"]
-        ],
-        secciones: [
-          {
-            titulo: "Procesamiento gráfico",
-            items: [
-              ["Motor gráfico", "NVIDIA GeForce RTX 3050"],
-              ["Frecuencia", "1537 MHz OC, 1507 MHz boost"],
-              ["Núcleos CUDA", "2304"]
-            ]
-          },
-          {
-            titulo: "Memoria",
-            items: [
-              ["Capacidad", "6 GB"],
-              ["Tipo", "GDDR6"],
-              ["Velocidad", "14 Gbps"],
-              ["Interfaz", "96 bits"]
-            ]
-          },
-          {
-            titulo: "Conectividad y Video",
-            items: [
-              ["Puertos", "1x DVI-D, 1x HDMI 2.1, 1x DisplayPort 1.4a"],
-              ["Resolución máxima", "7680 x 4320"],
-              ["Soporte de pantallas", "3"],
-              ["HDCP", "2.3"]
-            ]
-          },
-          {
-            titulo: "Diseño y Energia",
-            items: [
-              ["Dimensiones", "201 x 120 x 37 mm"],
-              ["Consumo recomendado", "450 W"]
-            ]
-          }
+          ["Frecuencia", "1507 MHz Boost / 1537 MHz OC"],
+          ["Salidas de video", "1x HDMI 2.1, 1x DP 1.4a, 1x DVI-D"],
+          ["Interfaz", "PCIe 4.0"],
+          ["Dimensiones", "201 × 120 × 37 mm"],
+          ["Fuente recomendada", "450 W"]
         ]
       }
     },
@@ -513,25 +477,14 @@ footer{
       `;
     } else {
       const spec = prod.especificaciones;
-      const seccionesHtml = spec.secciones.map(sec => `
-        <div class="specs-bloque">
-          <h4>${sec.titulo}</h4>
-          ${renderListaItems(sec.items)}
-        </div>
-      `).join("");
-
       bodyEl.innerHTML = `
         <div class="specs-bloque">
           <h4>Descripción</h4>
           <p>${spec.descripcion}</p>
         </div>
         <div class="specs-bloque">
-          <h4>Lo que tenés que saber</h4>
-          ${renderListaItems(spec.loQueTenesQueSaber)}
-        </div>
-        <div class="specs-bloque">
-          <h4>Especificaciones</h4>
-          ${seccionesHtml}
+          <h4>Especificaciones principales</h4>
+          ${renderListaItems(spec.principales)}
         </div>
       `;
     }
