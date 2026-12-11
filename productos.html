@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233B82F6'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EABC%3C/text%3E%3C/svg%3E">
 
 <title>Nuestros Productos | Servicio Técnico Especializado en Córdoba</title>
-<meta name="description" content="Catálogo de componentes y placas de video con cálculo automático de recargo del 25% sobre precio base en Servicio Técnico Especializado en Córdoba.">
+<meta name="description" content="Placas de video y componentes disponibles en Servicio Técnico Especializado en Córdoba. Consultá stock y asesoramiento técnico.">
 
 <style>
 :root{
@@ -49,19 +49,6 @@ a{ text-decoration:none; color:inherit; }
   background:var(--grad);
   -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
-}
-.eyebrow{
-  display:inline-flex; align-items:center; gap:9px;
-  font-family:'Sora',system-ui,sans-serif;
-  font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--cyan);
-  padding:7px 16px; border-radius:999px;
-  border:1px solid var(--border);
-  background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.09));
-}
-.eyebrow::before{
-  content:""; width:6px; height:6px; border-radius:50%;
-  background:var(--cyan); box-shadow:0 0 10px var(--cyan);
 }
 
 /* Banda superior fija */
@@ -124,7 +111,7 @@ nav a{
 }
 nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
 
-/* Barra de filtros y recargo */
+/* Barra de filtros */
 .toolbar{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
   background:var(--surface); border:1px solid var(--border);
@@ -140,10 +127,9 @@ nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
 .filter-btn.active, .filter-btn:hover{
   background:var(--grad); color:#04121F; border-color:transparent;
 }
-.markup-box{
-  display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--muted);
+.toolbar-note{
+  font-size:.86rem; color:var(--muted);
 }
-.markup-box strong{ color:var(--cyan); font-family:'Sora',sans-serif; }
 
 /* Grilla de productos */
 .grid-productos{
@@ -175,7 +161,7 @@ nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
   border-top:1px solid var(--border); padding-top:12px;
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
 }
-.precio-base{ font-size:.78rem; color:var(--muted); text-decoration:line-through; }
+.precio-etiqueta{ font-size:.78rem; color:var(--muted); }
 .precio-final{
   font-family:'Sora',system-ui,sans-serif; font-size:1.22rem; font-weight:800; color:#fff;
 }
@@ -183,10 +169,6 @@ nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
   margin-top:14px; display:inline-block; text-align:center;
   background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif;
   font-weight:700; font-size:.86rem; padding:10px 14px; border-radius:11px;
-}
-.aviso-nota{
-  margin-top:28px; background:rgba(59,130,246,.08); border:1px solid var(--border);
-  border-radius:14px; padding:16px 20px; color:var(--muted); font-size:.9rem;
 }
 
 footer{
@@ -200,7 +182,7 @@ footer{
 <div class="promo-ribbon" role="region" aria-label="Servicios destacados">
   <div class="promo-track">
     <span class="promo-item">
-      <span class="promo-pill">NUESTROS PRODUCTOS · +25% CALCULADO</span>
+      <span class="promo-pill">NUESTROS PRODUCTOS</span>
       <span>✦</span>
       <span>PLACAS DE VIDEO Y COMPONENTES</span>
       <span>✦</span>
@@ -208,7 +190,7 @@ footer{
       <span>✦</span>
     </span>
     <span class="promo-item" aria-hidden="true">
-      <span class="promo-pill">NUESTROS PRODUCTOS · +25% CALCULADO</span>
+      <span class="promo-pill">NUESTROS PRODUCTOS</span>
       <span>✦</span>
       <span>PLACAS DE VIDEO Y COMPONENTES</span>
       <span>✦</span>
@@ -225,8 +207,7 @@ footer{
   </div>
   <h1>Nuestros <span class="grad-text">Productos</span></h1>
   <p class="subtitulo">
-    Catálogo de placas de video con recargo automático del <strong>25%</strong> sobre el precio base.
-    Podés editar la lista o conectar tus propias imágenes locales cuando quieras.
+    Placas de video y hardware seleccionado con asesoramiento técnico y atención en Córdoba.
   </p>
 </header>
 
@@ -246,17 +227,12 @@ footer{
       <button class="filter-btn" data-gama="media">1440p / Edición</button>
       <button class="filter-btn" data-gama="alta">Alta gama</button>
     </div>
-    <div class="markup-box">
-      <span>Aumento aplicado:</span>
-      <strong id="porcentajeLabel">+25%</strong>
+    <div class="toolbar-note">
+      Consultá disponibilidad antes de retirar
     </div>
   </div>
 
   <section class="grid-productos" id="catalogoGrid" aria-live="polite"></section>
-
-  <div class="aviso-nota">
-    <strong>Cómo se calcula:</strong> cada tarjeta toma su <code>precioBase</code> en ARS y calcula automáticamente <code>Math.round(precioBase * 1.25)</code>. Para cargar tus fotos o precios actualizados, editá el arreglo <code>PRODUCTOS</code> dentro del <code>&lt;script&gt;</code> de este archivo.
-  </div>
 </main>
 
 <footer>
@@ -265,9 +241,8 @@ footer{
 </footer>
 
 <script>
-  const RECARGO_PCT = 25;
+  const FACTOR_PRECIO = 1.25;
 
-  // Reemplazá `imagen` por tus archivos locales (ej: "img/rtx-3050.jpg") y ajustá `precioBase` según tu lista.
   const PRODUCTOS = [
     {
       id: "rtx-3050-6gb",
@@ -313,8 +288,8 @@ footer{
     maximumFractionDigits: 0
   });
 
-  function calcularConAumento(precioBase, pct = RECARGO_PCT) {
-    return Math.round(precioBase * (1 + pct / 100));
+  function obtenerPrecioFinal(precioBase) {
+    return Math.round(precioBase * FACTOR_PRECIO);
   }
 
   function renderProductos(gamaFiltro = "todas") {
@@ -324,8 +299,8 @@ footer{
       : PRODUCTOS.filter(p => p.gama === gamaFiltro);
 
     grid.innerHTML = filtrados.map(prod => {
-      const precioFinal = calcularConAumento(prod.precioBase);
-      const msg = encodeURIComponent(`Hola! Quiero consultar disponibilidad por: ${prod.nombre} (${formatoARS.format(precioFinal)})`);
+      const precioFinal = obtenerPrecioFinal(prod.precioBase);
+      const msg = encodeURIComponent(`Hola! Quiero consultar por ${prod.nombre} (${formatoARS.format(precioFinal)})`);
       return `
         <article class="card-prod">
           <div>
@@ -338,7 +313,7 @@ footer{
           </div>
           <div>
             <div class="precio-box">
-              <span class="precio-base">Base: ${formatoARS.format(prod.precioBase)}</span>
+              <span class="precio-etiqueta">Precio</span>
               <span class="precio-final">${formatoARS.format(precioFinal)}</span>
             </div>
             <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">
