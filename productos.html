@@ -208,7 +208,25 @@ nav button.nav-cat-btn.active{
   color:var(--cyan); margin-bottom:6px; display:block;
 }
 .card-prod h3{ margin:0 0 6px; font-family:'Sora',system-ui,sans-serif; font-size:1.05rem; }
-.card-prod p{ margin:0 0 14px; color:var(--muted); font-size:.88rem; }
+.card-prod p{ margin:0 0 12px; color:var(--muted); font-size:.88rem; }
+
+.btn-specs{
+  margin-bottom:14px;
+  background:rgba(34,211,238,.08);
+  border:1px solid var(--border-strong);
+  color:var(--cyan);
+  font-family:'Sora',system-ui,sans-serif;
+  font-weight:700; font-size:.82rem;
+  padding:8px 12px; border-radius:10px;
+  cursor:pointer; transition:.2s ease;
+}
+.btn-specs:hover, .btn-specs:focus-visible{
+  background:rgba(34,211,238,.18);
+  border-color:var(--cyan);
+  color:#fff;
+  outline:none;
+}
+
 .precio-box{
   border-top:1px solid var(--border); padding-top:12px;
   display:flex; align-items:baseline; justify-content:space-between; gap:8px;
@@ -222,6 +240,63 @@ nav button.nav-cat-btn.active{
   background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif;
   font-weight:700; font-size:.86rem; padding:10px 14px; border-radius:11px;
 }
+
+/* Ventana flotante de especificaciones técnicas */
+.specs-modal-backdrop{
+  position:fixed; inset:0; z-index:120;
+  background:rgba(4,9,18,.78);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+.specs-modal-backdrop.open{ display:flex; }
+.specs-modal{
+  width:100%; max-width:680px; max-height:84vh; overflow-y:auto;
+  background:#0D1629;
+  border:1px solid var(--border-strong);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  color:var(--text);
+}
+.specs-modal-header{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+  border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:16px;
+}
+.specs-modal-header h3{
+  margin:0; font-family:'Sora',system-ui,sans-serif; font-size:1.2rem;
+}
+.btn-cerrar-specs{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:6px 12px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:.82rem; font-weight:700;
+  cursor:pointer;
+}
+.btn-cerrar-specs:hover{ background:rgba(255,255,255,.14); }
+.specs-bloque{ margin-bottom:18px; }
+.specs-bloque h4{
+  margin:0 0 8px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:.95rem; color:var(--cyan);
+}
+.specs-bloque p{ margin:0; color:var(--muted); font-size:.9rem; white-space:pre-line; }
+.specs-lista{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px 14px;
+}
+.specs-lista li{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(148,180,255,.1);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:.86rem;
+}
+.specs-lista strong{ color:#fff; }
 
 footer{
   margin-top:76px; border-top:1px solid var(--border);
@@ -294,6 +369,17 @@ footer{
   <section class="grid-productos" id="catalogoGrid" aria-live="polite"></section>
 </main>
 
+<!-- Ventana flotante de especificaciones técnicas -->
+<div class="specs-modal-backdrop" id="specsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="specsModalTitle">
+  <div class="specs-modal" id="specsModal">
+    <div class="specs-modal-header">
+      <h3 id="specsModalTitle">Especificaciones técnicas</h3>
+      <button type="button" class="btn-cerrar-specs" id="btnCerrarSpecs" aria-label="Cerrar especificaciones">✕ Cerrar</button>
+    </div>
+    <div id="specsModalBody"></div>
+  </div>
+</div>
+
 <footer>
   <p><strong>Servicio Técnico Especializado en Córdoba</strong> · López y Planes 4068, Altamira</p>
   <p>© 2026 · Consultas al 📞 351 6953057 / 351 3139253</p>
@@ -310,7 +396,55 @@ footer{
       etiqueta: "Placas de Video · Full HD",
       resumen: "Ideal para gaming competitivo en 1080p y soporte multimedia diario.",
       precioBase: 550000,
-      imagen: "img/rtx-3050-6gb.webp"
+      imagen: "img/rtx-3050-6gb.webp",
+      especificaciones: {
+        descripcion: "La ASUS Dual GeForce RTX 3050 6GB OC es una placa de video compacta y eficiente, ideal para gaming en resolución alta y tareas multimedia. Su arquitectura optimizada permite un rendimiento sólido, mientras que su diseño de doble ventilador asegura una buena disipación. Ofrece compatibilidad con múltiples salidas de video y soporte para resoluciones hasta 8K.",
+        loQueTenesQueSaber: [
+          ["Memoria VRAM", "6 GB"],
+          ["Tipo de Memoria", "GDDR6"],
+          ["Núcleos CUDA", "2304"],
+          ["Frecuencia de Reloj", "1537 MHz"],
+          ["Tamaño", "201 x 120 x 37 mm"],
+          ["Puertos de Video", "1x DVI-D, 1x HDMI 2.1, 1x DisplayPort 1.4a"],
+          ["Versión PCIe", "PCIe 4.0"],
+          ["Bits", "96 bits"]
+        ],
+        secciones: [
+          {
+            titulo: "Procesamiento gráfico",
+            items: [
+              ["Motor gráfico", "NVIDIA GeForce RTX 3050"],
+              ["Frecuencia", "1537 MHz OC, 1507 MHz boost"],
+              ["Núcleos CUDA", "2304"]
+            ]
+          },
+          {
+            titulo: "Memoria",
+            items: [
+              ["Capacidad", "6 GB"],
+              ["Tipo", "GDDR6"],
+              ["Velocidad", "14 Gbps"],
+              ["Interfaz", "96 bits"]
+            ]
+          },
+          {
+            titulo: "Conectividad y Video",
+            items: [
+              ["Puertos", "1x DVI-D, 1x HDMI 2.1, 1x DisplayPort 1.4a"],
+              ["Resolución máxima", "7680 x 4320"],
+              ["Soporte de pantallas", "3"],
+              ["HDCP", "2.3"]
+            ]
+          },
+          {
+            titulo: "Diseño y Energia",
+            items: [
+              ["Dimensiones", "201 x 120 x 37 mm"],
+              ["Consumo recomendado", "450 W"]
+            ]
+          }
+        ]
+      }
     },
     {
       id: "rx-7600-8gb",
@@ -319,7 +453,8 @@ footer{
       etiqueta: "Placas de Video · Full HD",
       resumen: "Buen rendimiento en juegos actuales a 1080p con doble ventilador.",
       precioBase: 850000,
-      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%233B82F6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3ERADEON RX 7600%3C/text%3E%3C/svg%3E"
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%233B82F6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3ERADEON RX 7600%3C/text%3E%3C/svg%3E",
+      especificaciones: null
     },
     {
       id: "rtx-5060-8gb",
@@ -328,7 +463,8 @@ footer{
       etiqueta: "Placas de Video · 1080p / 1440p",
       resumen: "Arquitectura moderna con aceleración por IA y refrigeración eficiente.",
       precioBase: 1050000,
-      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%238B5CF6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5060%3C/text%3E%3C/svg%3E"
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%238B5CF6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5060%3C/text%3E%3C/svg%3E",
+      especificaciones: null
     },
     {
       id: "rtx-5070-12gb",
@@ -337,7 +473,8 @@ footer{
       etiqueta: "Placas de Video · Alta gama",
       resumen: "Pensada para alta tasa de cuadros en 1440p, render y edición de video.",
       precioBase: 1850000,
-      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5070%3C/text%3E%3C/svg%3E"
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5070%3C/text%3E%3C/svg%3E",
+      especificaciones: null
     }
   ];
 
@@ -349,6 +486,61 @@ footer{
 
   function obtenerPrecioFinal(precioBase) {
     return Math.round(precioBase * FACTOR_PRECIO);
+  }
+
+  function renderListaItems(items) {
+    return `<ul class="specs-lista">${
+      items.map(([label, val]) => `<li><strong>${label}:</strong> ${val}</li>`).join("")
+    }</ul>`;
+  }
+
+  function abrirEspecificaciones(prodId) {
+    const prod = PRODUCTOS.find(p => p.id === prodId);
+    if (!prod) return;
+
+    const backdrop = document.getElementById("specsModalBackdrop");
+    const titleEl = document.getElementById("specsModalTitle");
+    const bodyEl = document.getElementById("specsModalBody");
+
+    titleEl.textContent = `${prod.nombre} — Especificaciones técnicas`;
+
+    if (!prod.especificaciones) {
+      bodyEl.innerHTML = `
+        <div class="specs-bloque">
+          <h4>Descripción</h4>
+          <p>${prod.resumen} Consultanos por ficha técnica completa y compatibilidad con tu equipo.</p>
+        </div>
+      `;
+    } else {
+      const spec = prod.especificaciones;
+      const seccionesHtml = spec.secciones.map(sec => `
+        <div class="specs-bloque">
+          <h4>${sec.titulo}</h4>
+          ${renderListaItems(sec.items)}
+        </div>
+      `).join("");
+
+      bodyEl.innerHTML = `
+        <div class="specs-bloque">
+          <h4>Descripción</h4>
+          <p>${spec.descripcion}</p>
+        </div>
+        <div class="specs-bloque">
+          <h4>Lo que tenés que saber</h4>
+          ${renderListaItems(spec.loQueTenesQueSaber)}
+        </div>
+        <div class="specs-bloque">
+          <h4>Especificaciones</h4>
+          ${seccionesHtml}
+        </div>
+      `;
+    }
+
+    backdrop.classList.add("open");
+  }
+
+  function cerrarEspecificaciones() {
+    document.getElementById("specsModalBackdrop").classList.remove("open");
   }
 
   function seleccionarSeccion(seccion) {
@@ -377,6 +569,9 @@ footer{
             <span class="badge-gama">${prod.etiqueta}</span>
             <h3>${prod.nombre}</h3>
             <p>${prod.resumen}</p>
+            <button type="button" class="btn-specs" data-prod-id="${prod.id}">
+              Especificaciones técnicas
+            </button>
           </div>
           <div>
             <div class="precio-box">
@@ -390,7 +585,22 @@ footer{
         </article>
       `;
     }).join("");
+
+    document.querySelectorAll(".btn-specs").forEach(btn => {
+      const id = btn.dataset.prodId;
+      btn.addEventListener("click", () => abrirEspecificaciones(id));
+      btn.addEventListener("mouseenter", () => abrirEspecificaciones(id));
+      btn.addEventListener("focus", () => abrirEspecificaciones(id));
+    });
   }
+
+  document.getElementById("btnCerrarSpecs").addEventListener("click", cerrarEspecificaciones);
+  document.getElementById("specsModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "specsModalBackdrop") cerrarEspecificaciones();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarEspecificaciones();
+  });
 
   document.getElementById("btnPlacasVideoNav").addEventListener("click", () => {
     seleccionarSeccion("placas-video");
