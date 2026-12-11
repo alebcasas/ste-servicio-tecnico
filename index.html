@@ -66,6 +66,7 @@
   --violet:#8B5CF6;
   --grad:linear-gradient(135deg,#22D3EE 0%,#3B82F6 55%,#8B5CF6 100%);
   --whatsapp:#25D366;
+  --ribbon-h:39px;
 }
 
 *{ box-sizing:border-box; }
@@ -100,7 +101,10 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 
 .container{ max-width:1100px; margin:0 auto; padding:0 22px; }
-.section{ padding:84px 0 20px; }
+.section{
+  padding:84px 0 20px;
+  scroll-margin-top:95px;
+}
 
 .grad-text{
   background:var(--grad);
@@ -130,14 +134,18 @@ h2{
 
 .section-sub{ text-align:center; color:var(--muted); max-width:650px; margin:0 auto 46px; font-size:1rem; }
 
-/* Banda promocional animada (derecha a izquierda) */
+/* Banda promocional fija arriba al hacer scroll */
 .promo-ribbon{
-  position:relative; z-index:2;
+  position:sticky;
+  top:0;
+  z-index:60;
+  height:var(--ribbon-h);
+  display:flex;
+  align-items:center;
   background:linear-gradient(90deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%);
   color:#ffffff;
   border-bottom:1px solid rgba(255,255,255,.22);
   box-shadow:0 8px 24px -6px rgba(37,99,235,.45);
-  padding:10px 0;
   overflow:hidden;
   white-space:nowrap;
 }
@@ -291,12 +299,14 @@ header p.subtitulo{
   border-color:rgba(139,92,246,.55); background:rgba(139,92,246,.12);
 }
 
-/* Nav */
+/* Nav fijo justo debajo de la banda */
 nav{
-  position:sticky; top:0; z-index:50;
+  position:sticky;
+  top:var(--ribbon-h);
+  z-index:50;
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
   padding:13px 18px;
-  background:rgba(11,18,32,.82);
+  background:rgba(11,18,32,.86);
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   transition:box-shadow .3s ease;
@@ -476,9 +486,10 @@ footer p{ margin:6px 0; }
 
 /* ---------- Responsive ---------- */
 @media(max-width:700px){
+  :root{ --ribbon-h:36px; }
   header{ padding:62px 18px 68px; }
   .promo-item{ font-size:.72rem; }
-  .section{ padding:58px 0 10px; }
+  .section{ padding:58px 0 10px; scroll-margin-top:115px; }
   .services-grid{ grid-template-columns:1fr; }
   .contact-inner{ padding:28px 22px; }
   .nav-brand{ display:none; }
@@ -494,7 +505,7 @@ footer p{ margin:6px 0; }
 
 <body id="top">
 
-<!-- BANDA ANIMADA DE DERECHA A IZQUIERDA -->
+<!-- BANDA ANIMADA FIJA ARRIBA AL HACER SCROLL -->
 <div class="promo-ribbon" role="region" aria-label="Servicios destacados">
   <div class="promo-track">
     <span class="promo-item">
