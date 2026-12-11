@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233B82F6'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EABC%3C/text%3E%3C/svg%3E">
 
 <title>Nuestros Productos | Servicio Técnico Especializado en Córdoba</title>
-<meta name="description" content="Placas de video y componentes disponibles en Servicio Técnico Especializado en Córdoba. Consultá stock y asesoramiento técnico.">
+<meta name="description" content="Placas de video y hardware seleccionado en Servicio Técnico Especializado en Córdoba. Consultá modelos, especificaciones y disponibilidad.">
 
 <style>
 :root{
@@ -100,18 +100,23 @@ header p.subtitulo{ max-width:680px; margin:0 auto; color:var(--muted); font-siz
 
 nav{
   position:sticky; top:var(--ribbon-h); z-index:50;
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px;
   padding:12px 18px;
   background:rgba(11,18,32,.86); backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
 }
-nav a{
+nav a, nav button.nav-cat-btn{
+  font-family:'Inter',system-ui,sans-serif;
   font-weight:600; font-size:.9rem; color:#C6D3E8;
   padding:8px 14px; border-radius:10px;
+  background:transparent; border:1px solid transparent; cursor:pointer;
 }
-nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
+nav a:hover, nav button.nav-cat-btn:hover{ color:#fff; background:rgba(255,255,255,.08); }
+nav button.nav-cat-btn.active{
+  background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif; font-weight:700;
+}
 
-/* Barra de filtros */
+/* Barra de categorías */
 .toolbar{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
   background:var(--surface); border:1px solid var(--border);
@@ -127,9 +132,18 @@ nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
 .filter-btn.active, .filter-btn:hover{
   background:var(--grad); color:#04121F; border-color:transparent;
 }
-.toolbar-note{
-  font-size:.86rem; color:var(--muted);
+.toolbar-note{ font-size:.86rem; color:var(--muted); }
+
+/* Sección dedicada a Placas de Video */
+.gpu-panel{
+  background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.02));
+  border:1px solid var(--border-strong); border-radius:18px;
+  padding:22px 24px; margin-bottom:26px;
 }
+.gpu-panel h2{
+  margin:0 0 8px; font-family:'Sora',system-ui,sans-serif; font-size:1.25rem;
+}
+.gpu-panel p{ margin:0; color:var(--muted); font-size:.93rem; }
 
 /* Grilla de productos */
 .grid-productos{
@@ -148,7 +162,7 @@ nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
   height:145px; border-radius:12px;
   background:rgba(12,20,38,.9); border:1px solid rgba(148,180,255,.1);
   display:flex; align-items:center; justify-content:center;
-  margin-bottom:14px; overflow:hidden; position:relative;
+  margin-bottom:14px; overflow:hidden;
 }
 .card-thumb img{ max-height:100%; max-width:100%; object-fit:contain; }
 .badge-gama{
@@ -182,17 +196,17 @@ footer{
 <div class="promo-ribbon" role="region" aria-label="Servicios destacados">
   <div class="promo-track">
     <span class="promo-item">
-      <span class="promo-pill">NUESTROS PRODUCTOS</span>
+      <span class="promo-pill">PLACAS DE VIDEO</span>
       <span>✦</span>
-      <span>PLACAS DE VIDEO Y COMPONENTES</span>
+      <span>ASESORAMIENTO Y COMPATIBILIDAD</span>
       <span>✦</span>
       <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
       <span>✦</span>
     </span>
     <span class="promo-item" aria-hidden="true">
-      <span class="promo-pill">NUESTROS PRODUCTOS</span>
+      <span class="promo-pill">PLACAS DE VIDEO</span>
       <span>✦</span>
-      <span>PLACAS DE VIDEO Y COMPONENTES</span>
+      <span>ASESORAMIENTO Y COMPATIBILIDAD</span>
       <span>✦</span>
       <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
       <span>✦</span>
@@ -207,7 +221,7 @@ footer{
   </div>
   <h1>Nuestros <span class="grad-text">Productos</span></h1>
   <p class="subtitulo">
-    Placas de video y hardware seleccionado con asesoramiento técnico y atención en Córdoba.
+    Hardware seleccionado y asesoramiento técnico para tu PC en Córdoba.
   </p>
 </header>
 
@@ -215,22 +229,27 @@ footer{
   <a href="index.html">Inicio</a>
   <a href="index.html#servicios">Servicios técnicos</a>
   <a href="auditoria.html">Auditoría Exprés</a>
-  <a class="active" href="productos.html">Nuestros Productos</a>
+  <button type="button" class="nav-cat-btn active" id="btnPlacasVideoNav">Placas de Video</button>
   <a href="index.html#contacto">Contacto</a>
 </nav>
 
 <main class="container">
   <div class="toolbar">
-    <div class="filter-group" role="group" aria-label="Filtrar por gama">
-      <button class="filter-btn active" data-gama="todas">Todas</button>
-      <button class="filter-btn" data-gama="entrada">Entrada / Full HD</button>
-      <button class="filter-btn" data-gama="media">1440p / Edición</button>
-      <button class="filter-btn" data-gama="alta">Alta gama</button>
+    <div class="filter-group" role="group" aria-label="Secciones de productos">
+      <button type="button" class="filter-btn active" data-seccion="placas-video">Placas de Video</button>
+      <button type="button" class="filter-btn" data-seccion="todas">Todo el catálogo</button>
     </div>
     <div class="toolbar-note">
-      Consultá disponibilidad antes de retirar
+      Consultá disponibilidad y compatibilidad de fuente
     </div>
   </div>
+
+  <section class="gpu-panel" id="seccionPlacasVideo">
+    <h2>Placas de <span class="grad-text">Video</span></h2>
+    <p>
+      Modelos orientados a gaming en 1080p y 1440p, edición y trabajo técnico. Revisamos consumo eléctrico, espacio en gabinete y compatibilidad con tu equipo antes de instalar.
+    </p>
+  </section>
 
   <section class="grid-productos" id="catalogoGrid" aria-live="polite"></section>
 </main>
@@ -247,8 +266,8 @@ footer{
     {
       id: "rtx-3050-6gb",
       nombre: "GeForce RTX 3050 6GB GDDR6",
-      gama: "entrada",
-      gamaTexto: "Gama de entrada · Full HD",
+      categoria: "placas-video",
+      etiqueta: "Placas de Video · Full HD",
       resumen: "Ideal para gaming competitivo en 1080p y soporte multimedia diario.",
       precioBase: 550000,
       imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 3050%3C/text%3E%3C/svg%3E"
@@ -256,8 +275,8 @@ footer{
     {
       id: "rx-7600-8gb",
       nombre: "Radeon RX 7600 8GB GDDR6",
-      gama: "entrada",
-      gamaTexto: "Gama de entrada · Full HD",
+      categoria: "placas-video",
+      etiqueta: "Placas de Video · Full HD",
       resumen: "Buen rendimiento en juegos actuales a 1080p con doble ventilador.",
       precioBase: 850000,
       imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%233B82F6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3ERADEON RX 7600%3C/text%3E%3C/svg%3E"
@@ -265,8 +284,8 @@ footer{
     {
       id: "rtx-5060-8gb",
       nombre: "GeForce RTX 5060 8GB GDDR7",
-      gama: "media",
-      gamaTexto: "Gama media · 1080p / 1440p",
+      categoria: "placas-video",
+      etiqueta: "Placas de Video · 1080p / 1440p",
       resumen: "Arquitectura moderna con aceleración por IA y refrigeración eficiente.",
       precioBase: 1050000,
       imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%238B5CF6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5060%3C/text%3E%3C/svg%3E"
@@ -274,8 +293,8 @@ footer{
     {
       id: "rtx-5070-12gb",
       nombre: "GeForce RTX 5070 12GB GDDR7",
-      gama: "alta",
-      gamaTexto: "Alta gama · 1440p / Creación",
+      categoria: "placas-video",
+      etiqueta: "Placas de Video · Alta gama",
       resumen: "Pensada para alta tasa de cuadros en 1440p, render y edición de video.",
       precioBase: 1850000,
       imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5070%3C/text%3E%3C/svg%3E"
@@ -292,13 +311,21 @@ footer{
     return Math.round(precioBase * FACTOR_PRECIO);
   }
 
-  function renderProductos(gamaFiltro = "todas") {
-    const grid = document.getElementById("catalogoGrid");
-    const filtrados = gamaFiltro === "todas"
-      ? PRODUCTOS
-      : PRODUCTOS.filter(p => p.gama === gamaFiltro);
+  function seleccionarSeccion(seccion) {
+    const navBtn = document.getElementById("btnPlacasVideoNav");
+    const panel = document.getElementById("seccionPlacasVideo");
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.seccion === seccion);
+    });
+    navBtn.classList.toggle("active", seccion === "placas-video");
+    panel.style.display = seccion === "placas-video" ? "block" : "none";
 
-    grid.innerHTML = filtrados.map(prod => {
+    const grid = document.getElementById("catalogoGrid");
+    const lista = seccion === "todas"
+      ? PRODUCTOS
+      : PRODUCTOS.filter(p => p.categoria === seccion);
+
+    grid.innerHTML = lista.map(prod => {
       const precioFinal = obtenerPrecioFinal(prod.precioBase);
       const msg = encodeURIComponent(`Hola! Quiero consultar por ${prod.nombre} (${formatoARS.format(precioFinal)})`);
       return `
@@ -307,7 +334,7 @@ footer{
             <div class="card-thumb">
               <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
             </div>
-            <span class="badge-gama">${prod.gamaTexto}</span>
+            <span class="badge-gama">${prod.etiqueta}</span>
             <h3>${prod.nombre}</h3>
             <p>${prod.resumen}</p>
           </div>
@@ -325,15 +352,16 @@ footer{
     }).join("");
   }
 
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProductos(btn.dataset.gama);
-    });
+  document.getElementById("btnPlacasVideoNav").addEventListener("click", () => {
+    seleccionarSeccion("placas-video");
+    document.getElementById("seccionPlacasVideo").scrollIntoView({ behavior: "smooth" });
   });
 
-  renderProductos();
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => seleccionarSeccion(btn.dataset.seccion));
+  });
+
+  seleccionarSeccion("placas-video");
 </script>
 </body>
 </html>
