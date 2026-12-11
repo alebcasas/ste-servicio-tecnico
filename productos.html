@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233B82F6'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EABC%3C/text%3E%3C/svg%3E">
+
+<title>Nuestros Productos | Servicio Técnico Especializado en Córdoba</title>
+<meta name="description" content="Catálogo de componentes y placas de video con cálculo automático de recargo del 25% sobre precio base en Servicio Técnico Especializado en Córdoba.">
+
+<style>
+:root{
+  --bg:#0B1220; --bg-2:#0C1426;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(148,180,255,.14);
+  --border-strong:rgba(148,180,255,.30);
+  --text:#E8EEF8; --muted:#93A3B8;
+  --cyan:#22D3EE; --blue:#3B82F6; --violet:#8B5CF6;
+  --grad:linear-gradient(135deg,#22D3EE 0%,#3B82F6 55%,#8B5CF6 100%);
+  --ribbon-h:39px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:clip;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(59,130,246,.16), transparent 60%),
+    radial-gradient(700px 420px at -10% 12%, rgba(139,92,246,.12), transparent 60%);
+}
+a{ text-decoration:none; color:inherit; }
+
+.container{ max-width:1040px; margin:0 auto; padding:0 22px; }
+.grad-text{
+  background:var(--grad);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--cyan);
+  padding:7px 16px; border-radius:999px;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.09));
+}
+.eyebrow::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--cyan); box-shadow:0 0 10px var(--cyan);
+}
+
+/* Banda superior fija */
+.promo-ribbon{
+  position:sticky; top:0; z-index:60;
+  height:var(--ribbon-h); max-width:100%;
+  display:flex; align-items:center;
+  background:linear-gradient(90deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%);
+  color:#fff; border-bottom:1px solid rgba(255,255,255,.22);
+  overflow:hidden; white-space:nowrap;
+}
+.promo-track{
+  display:inline-flex; align-items:center; width:max-content;
+  animation:promo-marquee-rtl 22s linear infinite;
+}
+.promo-item{
+  display:inline-flex; align-items:center; gap:12px; padding-right:36px;
+  font-family:'Sora',system-ui,sans-serif; font-size:.78rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase;
+}
+.promo-pill{
+  background:rgba(11,18,32,.32); border:1px solid rgba(255,255,255,.28);
+  padding:2px 9px; border-radius:999px;
+}
+@keyframes promo-marquee-rtl{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+
+header{
+  text-align:center; padding:68px 20px 64px;
+}
+header .logo{
+  display:flex; align-items:center; justify-content:center; gap:13px;
+  font-family:'Sora',system-ui,sans-serif; font-weight:800; font-size:1.25rem;
+}
+.logo-icon{
+  width:52px; height:52px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--grad); color:#fff; font-size:.95rem; letter-spacing:.1em;
+}
+.logo-text small{ display:block; font-size:.62em; font-weight:500; font-family:'Inter',sans-serif; color:var(--muted); }
+header h1{
+  max-width:820px; margin:24px auto 12px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:clamp(1.9rem,4.8vw,3.1rem); line-height:1.15; font-weight:800;
+}
+header p.subtitulo{ max-width:680px; margin:0 auto; color:var(--muted); font-size:1.02rem; }
+
+nav{
+  position:sticky; top:var(--ribbon-h); z-index:50;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
+  padding:12px 18px;
+  background:rgba(11,18,32,.86); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  font-weight:600; font-size:.9rem; color:#C6D3E8;
+  padding:8px 14px; border-radius:10px;
+}
+nav a:hover, nav a.active{ color:#fff; background:rgba(255,255,255,.08); }
+
+/* Barra de filtros y recargo */
+.toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; padding:16px 20px; margin:34px 0 26px;
+}
+.filter-group{ display:flex; flex-wrap:wrap; gap:8px; }
+.filter-btn{
+  background:rgba(255,255,255,.04); border:1px solid var(--border);
+  color:#C6D3E8; padding:8px 14px; border-radius:10px;
+  font-family:'Sora',system-ui,sans-serif; font-size:.82rem; font-weight:600;
+  cursor:pointer; transition:.2s ease;
+}
+.filter-btn.active, .filter-btn:hover{
+  background:var(--grad); color:#04121F; border-color:transparent;
+}
+.markup-box{
+  display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--muted);
+}
+.markup-box strong{ color:var(--cyan); font-family:'Sora',sans-serif; }
+
+/* Grilla de productos */
+.grid-productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:20px;
+}
+.card-prod{
+  background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.02));
+  border:1px solid var(--border); border-radius:18px;
+  padding:20px; display:flex; flex-direction:column; justify-content:space-between;
+  transition:transform .25s ease, border-color .25s ease;
+}
+.card-prod:hover{ transform:translateY(-4px); border-color:var(--border-strong); }
+.card-thumb{
+  height:145px; border-radius:12px;
+  background:rgba(12,20,38,.9); border:1px solid rgba(148,180,255,.1);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:14px; overflow:hidden; position:relative;
+}
+.card-thumb img{ max-height:100%; max-width:100%; object-fit:contain; }
+.badge-gama{
+  font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--cyan); margin-bottom:6px; display:block;
+}
+.card-prod h3{ margin:0 0 6px; font-family:'Sora',system-ui,sans-serif; font-size:1.05rem; }
+.card-prod p{ margin:0 0 14px; color:var(--muted); font-size:.88rem; }
+.precio-box{
+  border-top:1px solid var(--border); padding-top:12px;
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+}
+.precio-base{ font-size:.78rem; color:var(--muted); text-decoration:line-through; }
+.precio-final{
+  font-family:'Sora',system-ui,sans-serif; font-size:1.22rem; font-weight:800; color:#fff;
+}
+.btn-consultar{
+  margin-top:14px; display:inline-block; text-align:center;
+  background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif;
+  font-weight:700; font-size:.86rem; padding:10px 14px; border-radius:11px;
+}
+.aviso-nota{
+  margin-top:28px; background:rgba(59,130,246,.08); border:1px solid var(--border);
+  border-radius:14px; padding:16px 20px; color:var(--muted); font-size:.9rem;
+}
+
+footer{
+  margin-top:76px; border-top:1px solid var(--border);
+  text-align:center; padding:34px 20px 42px; font-size:.88rem; color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="promo-ribbon" role="region" aria-label="Servicios destacados">
+  <div class="promo-track">
+    <span class="promo-item">
+      <span class="promo-pill">NUESTROS PRODUCTOS · +25% CALCULADO</span>
+      <span>✦</span>
+      <span>PLACAS DE VIDEO Y COMPONENTES</span>
+      <span>✦</span>
+      <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
+      <span>✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">NUESTROS PRODUCTOS · +25% CALCULADO</span>
+      <span>✦</span>
+      <span>PLACAS DE VIDEO Y COMPONENTES</span>
+      <span>✦</span>
+      <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
+      <span>✦</span>
+    </span>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">STE</div>
+    <div class="logo-text">Servicio Técnico Especializado<small>López y Planes 4068 · Altamira, Córdoba</small></div>
+  </div>
+  <h1>Nuestros <span class="grad-text">Productos</span></h1>
+  <p class="subtitulo">
+    Catálogo de placas de video con recargo automático del <strong>25%</strong> sobre el precio base.
+    Podés editar la lista o conectar tus propias imágenes locales cuando quieras.
+  </p>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="index.html#servicios">Servicios técnicos</a>
+  <a href="auditoria.html">Auditoría Exprés</a>
+  <a class="active" href="productos.html">Nuestros Productos</a>
+  <a href="index.html#contacto">Contacto</a>
+</nav>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="filter-group" role="group" aria-label="Filtrar por gama">
+      <button class="filter-btn active" data-gama="todas">Todas</button>
+      <button class="filter-btn" data-gama="entrada">Entrada / Full HD</button>
+      <button class="filter-btn" data-gama="media">1440p / Edición</button>
+      <button class="filter-btn" data-gama="alta">Alta gama</button>
+    </div>
+    <div class="markup-box">
+      <span>Aumento aplicado:</span>
+      <strong id="porcentajeLabel">+25%</strong>
+    </div>
+  </div>
+
+  <section class="grid-productos" id="catalogoGrid" aria-live="polite"></section>
+
+  <div class="aviso-nota">
+    <strong>Cómo se calcula:</strong> cada tarjeta toma su <code>precioBase</code> en ARS y calcula automáticamente <code>Math.round(precioBase * 1.25)</code>. Para cargar tus fotos o precios actualizados, editá el arreglo <code>PRODUCTOS</code> dentro del <code>&lt;script&gt;</code> de este archivo.
+  </div>
+</main>
+
+<footer>
+  <p><strong>Servicio Técnico Especializado en Córdoba</strong> · López y Planes 4068, Altamira</p>
+  <p>© 2026 · Consultas al 📞 351 6953057 / 351 3139253</p>
+</footer>
+
+<script>
+  const RECARGO_PCT = 25;
+
+  // Reemplazá `imagen` por tus archivos locales (ej: "img/rtx-3050.jpg") y ajustá `precioBase` según tu lista.
+  const PRODUCTOS = [
+    {
+      id: "rtx-3050-6gb",
+      nombre: "GeForce RTX 3050 6GB GDDR6",
+      gama: "entrada",
+      gamaTexto: "Gama de entrada · Full HD",
+      resumen: "Ideal para gaming competitivo en 1080p y soporte multimedia diario.",
+      precioBase: 550000,
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 3050%3C/text%3E%3C/svg%3E"
+    },
+    {
+      id: "rx-7600-8gb",
+      nombre: "Radeon RX 7600 8GB GDDR6",
+      gama: "entrada",
+      gamaTexto: "Gama de entrada · Full HD",
+      resumen: "Buen rendimiento en juegos actuales a 1080p con doble ventilador.",
+      precioBase: 850000,
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%233B82F6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3ERADEON RX 7600%3C/text%3E%3C/svg%3E"
+    },
+    {
+      id: "rtx-5060-8gb",
+      nombre: "GeForce RTX 5060 8GB GDDR7",
+      gama: "media",
+      gamaTexto: "Gama media · 1080p / 1440p",
+      resumen: "Arquitectura moderna con aceleración por IA y refrigeración eficiente.",
+      precioBase: 1050000,
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%238B5CF6' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5060%3C/text%3E%3C/svg%3E"
+    },
+    {
+      id: "rtx-5070-12gb",
+      nombre: "GeForce RTX 5070 12GB GDDR7",
+      gama: "alta",
+      gamaTexto: "Alta gama · 1440p / Creación",
+      resumen: "Pensada para alta tasa de cuadros en 1440p, render y edición de video.",
+      precioBase: 1850000,
+      imagen: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='240' height='120' rx='10' fill='%23111c33'/%3E%3Ctext x='120' y='66' fill='%2322D3EE' font-family='Arial' font-size='16' font-weight='bold' text-anchor='middle'%3EPLACA RTX 5070%3C/text%3E%3C/svg%3E"
+    }
+  ];
+
+  const formatoARS = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0
+  });
+
+  function calcularConAumento(precioBase, pct = RECARGO_PCT) {
+    return Math.round(precioBase * (1 + pct / 100));
+  }
+
+  function renderProductos(gamaFiltro = "todas") {
+    const grid = document.getElementById("catalogoGrid");
+    const filtrados = gamaFiltro === "todas"
+      ? PRODUCTOS
+      : PRODUCTOS.filter(p => p.gama === gamaFiltro);
+
+    grid.innerHTML = filtrados.map(prod => {
+      const precioFinal = calcularConAumento(prod.precioBase);
+      const msg = encodeURIComponent(`Hola! Quiero consultar disponibilidad por: ${prod.nombre} (${formatoARS.format(precioFinal)})`);
+      return `
+        <article class="card-prod">
+          <div>
+            <div class="card-thumb">
+              <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
+            </div>
+            <span class="badge-gama">${prod.gamaTexto}</span>
+            <h3>${prod.nombre}</h3>
+            <p>${prod.resumen}</p>
+          </div>
+          <div>
+            <div class="precio-box">
+              <span class="precio-base">Base: ${formatoARS.format(prod.precioBase)}</span>
+              <span class="precio-final">${formatoARS.format(precioFinal)}</span>
+            </div>
+            <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProductos(btn.dataset.gama);
+    });
+  });
+
+  renderProductos();
+</script>
+</body>
+</html>
