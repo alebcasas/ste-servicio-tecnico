@@ -11,8 +11,8 @@
 
 <title>Servicio Técnico Especializado</title>
 
-<meta name="description" content="Servicio Técnico Especializado en Córdoba. Reparación de celulares, PC, notebooks, TV LCD/LED/Smart, electrodomésticos pequeños y medianos, redes, cámaras de seguridad y soporte remoto. López y Planes 4068, Altamira.">
-<meta name="keywords" content=",  especializado, reparación de celulares, reparación de PC, notebooks, televisores, electrodomésticos, redes, cámaras de seguridad, soporte remoto, Córdoba, Altamira">
+<meta name="description" content="Servicio Técnico Especializado en Córdoba. Reparación de celulares, PC, notebooks, TV LCD/LED/Smart, redes, cámaras de seguridad y soporte remoto. López y Planes 4068, Altamira.">
+<meta name="keywords" content=",  especializado, reparación de celulares, reparación de PC, notebooks, televisores, redes, cámaras de seguridad, soporte remoto, Córdoba, Altamira">
 
 <!-- Datos estructurados básicos para SEO local -->
 <script type="application/ld+json">
@@ -23,7 +23,7 @@
   "url": "https://alebcasas.github.io/ste-servicio-tecnico/",
   "telephone": ["+54 9 351 313 9253", "+54 9 351 695 3057"],
   "email": "abcserviciotecnico@yahoo.com",
-  "description": "Servicio Técnico Especializado en Córdoba. Reparación de celulares, PC y notebooks, TV LCD/LED/Smart, electrodomésticos pequeños y medianos, soporte remoto, redes y cámaras de seguridad.",
+  "description": "Servicio Técnico Especializado en Córdoba. Reparación de celulares, PC y notebooks, TV LCD/LED/Smart, soporte remoto, redes y cámaras de seguridad.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "López y Planes 4068",
@@ -42,7 +42,6 @@
     "Reparación de PC",
     "Reparación de notebooks",
     "Reparación de TV LCD/LED/Smart",
-    "Reparación de electrodomésticos pequeños y medianos",
     "Soporte técnico remoto",
     "Instalación de redes",
     "Instalación de cámaras de seguridad",
@@ -131,9 +130,63 @@ h2{
 
 .section-sub{ text-align:center; color:var(--muted); max-width:650px; margin:0 auto 46px; font-size:1rem; }
 
+/* Banda promocional animada (derecha a izquierda) */
+.promo-ribbon{
+  position:relative; z-index:2;
+  background:linear-gradient(90deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%);
+  color:#ffffff;
+  border-bottom:1px solid rgba(255,255,255,.22);
+  box-shadow:0 8px 24px -6px rgba(37,99,235,.45);
+  padding:10px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.promo-track{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  animation:promo-marquee-rtl 22s linear infinite;
+}
+
+.promo-ribbon:hover .promo-track{
+  animation-play-state:paused;
+}
+
+.promo-item{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding-right:36px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+
+.promo-pill{
+  background:rgba(11,18,32,.32);
+  border:1px solid rgba(255,255,255,.28);
+  padding:2px 9px;
+  border-radius:999px;
+  color:#F8FAFC;
+}
+
+.promo-dot{
+  color:#A5F3FC;
+  font-size:.9rem;
+}
+
+@keyframes promo-marquee-rtl{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+
 header{
   position:relative; text-align:center;
-  padding:105px 20px 88px; overflow:hidden;
+  padding:74px 20px 88px; overflow:hidden;
 }
 header::before{
   content:"";
@@ -423,7 +476,8 @@ footer p{ margin:6px 0; }
 
 /* ---------- Responsive ---------- */
 @media(max-width:700px){
-  header{ padding:84px 18px 68px; }
+  header{ padding:62px 18px 68px; }
+  .promo-item{ font-size:.72rem; }
   .section{ padding:58px 0 10px; }
   .services-grid{ grid-template-columns:1fr; }
   .contact-inner{ padding:28px 22px; }
@@ -440,6 +494,44 @@ footer p{ margin:6px 0; }
 
 <body id="top">
 
+<!-- BANDA ANIMADA DE DERECHA A IZQUIERDA -->
+<div class="promo-ribbon" role="region" aria-label="Servicios destacados">
+  <div class="promo-track">
+    <span class="promo-item">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+  </div>
+</div>
+
 <!-- HEADER -->
 <header>
   <div class="logo">
@@ -451,14 +543,14 @@ footer p{ margin:6px 0; }
 
   <h1>Servicio Técnico Especializado <span class="grad-text">en Córdoba</span></h1>
   <p class="subtitulo">
-    Celulares · Computadoras (Desktop/Notebooks) · TV (LCD/LED/Smart) · Electrodomésticos · Cámaras de Seguridad · Auditoría Web
+    Celulares · Computadoras (Desktop/Notebooks) · TV (LCD/LED/Smart) · Cámaras de Seguridad · Auditoría Web
     <br>Local en Altamira (López y Planes 4068), atención a domicilio y para PYMES.
   </p>
 
   <div class="hero-features">
     <span>⚙️ Equipos y celulares</span>
-    <span>📺 TV y electrodomésticos</span>
-    <span>📡 Redes y cámaras</span>
+    <span>📺 TV y redes</span>
+    <span>📡 Cámaras de seguridad</span>
   </div>
 
   <div class="hero-cta">
@@ -511,14 +603,6 @@ footer p{ margin:6px 0; }
   <p>
     Diagnóstico y reparación de televisores LCD, LED y Smart TV para problemas de encendido,
     imagen, sonido, conexiones o funcionamiento general.
-  </p>
-</div>
-
-<div class="service-box">
-  <h3><span class="icon-chip">🔌</span>Electrodomésticos (Pequeños &amp; Medianos)</h3>
-  <p>
-    Revisión y reparación de electrodomésticos pequeños y medianos para el hogar o el comercio,
-    devolviéndoles su funcionamiento seguro y estable.
   </p>
 </div>
 
