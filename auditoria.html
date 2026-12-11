@@ -24,6 +24,7 @@
   --text:#E8EEF8; --muted:#93A3B8;
   --cyan:#22D3EE; --blue:#3B82F6; --violet:#8B5CF6;
   --grad:linear-gradient(135deg,#22D3EE 0%,#3B82F6 55%,#8B5CF6 100%);
+  --ribbon-h:39px;
 }
 
 *{ box-sizing:border-box; }
@@ -35,7 +36,7 @@ body{
   background:var(--bg);
   color:var(--text);
   line-height:1.7;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 body::before{
   content:"";
@@ -56,6 +57,7 @@ ul{ margin:0; padding-left:20px; }
 
 /* Layout */
 .container{ max-width:1000px; margin:0 auto; padding:0 22px; }
+.section, [id]{ scroll-margin-top:95px; }
 
 .grad-text{
   background:var(--grad);
@@ -83,10 +85,69 @@ h2{
 }
 .section-sub{ text-align:center; color:var(--muted); max-width:650px; margin:0 auto 46px; font-size:1rem; }
 
+/* Banda promocional fija arriba al hacer scroll */
+.promo-ribbon{
+  position:sticky;
+  top:0;
+  z-index:60;
+  height:var(--ribbon-h);
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  background:linear-gradient(90deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%);
+  color:#ffffff;
+  border-bottom:1px solid rgba(255,255,255,.22);
+  box-shadow:0 8px 24px -6px rgba(37,99,235,.45);
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.promo-track{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  animation:promo-marquee-rtl 22s linear infinite;
+}
+
+.promo-ribbon:hover .promo-track{
+  animation-play-state:paused;
+}
+
+.promo-item{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding-right:36px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+
+.promo-pill{
+  background:rgba(11,18,32,.32);
+  border:1px solid rgba(255,255,255,.28);
+  padding:2px 9px;
+  border-radius:999px;
+  color:#F8FAFC;
+}
+
+.promo-dot{
+  color:#A5F3FC;
+  font-size:.9rem;
+}
+
+@keyframes promo-marquee-rtl{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+
 /* Header */
 header{
   position:relative; text-align:center;
-  padding:105px 20px 84px; overflow:hidden;
+  padding:74px 20px 84px; overflow:hidden;
 }
 header::before{
   content:"";
@@ -154,12 +215,14 @@ header p.subtitulo{
   font-size:1.06rem; color:var(--muted);
 }
 
-/* Nav */
+/* Nav fijo justo debajo de la banda */
 nav{
-  position:sticky; top:0; z-index:50;
+  position:sticky;
+  top:var(--ribbon-h);
+  z-index:50;
   display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
   padding:13px 18px;
-  background:rgba(11,18,32,.82);
+  background:rgba(11,18,32,.86);
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   transition:box-shadow .3s ease;
@@ -268,10 +331,13 @@ footer p{ margin:6px 0; }
 
 /* Responsive */
 @media(max-width:700px){
-  header{ padding:84px 18px 66px; }
+  :root{ --ribbon-h:36px; }
+  header{ padding:62px 18px 66px; }
+  .promo-item{ font-size:.72rem; }
+  [id]{ scroll-margin-top:135px; }
   .nav-brand{ display:none; }
-  nav{ gap:2px 4px; padding:10px 8px; }
-  nav a{ font-size:.82rem; padding:8px 10px; }
+  nav{ gap:4px 8px; padding:12px 10px; }
+  nav a{ font-size:.9rem; padding:9px 15px; }
 }
 @media(max-width:600px){
   header .logo{ font-size:1.12rem; }
@@ -280,6 +346,44 @@ footer p{ margin:6px 0; }
 </style>
 </head>
 <body>
+
+<!-- BANDA ANIMADA FIJA ARRIBA AL HACER SCROLL -->
+<div class="promo-ribbon" role="region" aria-label="Servicios destacados">
+  <div class="promo-track">
+    <span class="promo-item">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">CAMBIOS DE MÓDULOS EN EL DÍA</span>
+      <span class="promo-dot">✦</span>
+      <span>INSUMOS DE PC Y CELULARES</span>
+      <span class="promo-dot">✦</span>
+      <span class="promo-pill">INSTALACIÓN DE CÁMARAS DE SEGURIDAD</span>
+      <span class="promo-dot">✦</span>
+    </span>
+  </div>
+</div>
 
 <!-- HEADER -->
 <header>
@@ -411,7 +515,7 @@ footer p{ margin:6px 0; }
 
 <footer>
     <p class="fw-mark">Servicio Técnico Especializado en Córdoba</p>
-    <p>© 2025 · Auditoría Exprés Web para PYMES y emprendedores.</p>
+    <p>© 2026 · Auditoría Exprés Web para PYMES y emprendedores.</p>
 </footer>
 
 <script>
