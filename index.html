@@ -315,53 +315,30 @@ nav{
 nav.scrolled{ box-shadow:0 16px 40px -20px rgba(0,0,0,.85); }
 .nav-brand{
   font-family:'Sora',system-ui,sans-serif;
-  font-weight:800; letter-spacing:.06em; color:#fff !important;
+  font-weight:800; letter-spacing:.06em; color:#fff;
 }
 nav a{
   position:relative;
   font-weight:600; font-size:.9rem; color:#C6D3E8;
   padding:9px 15px; border-radius:10px;
-  border:1px solid rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
   background:rgba(255,255,255,.02);
-  transition:color .2s ease, background .2s ease, transform .2s ease, border-color .2s ease;
-  animation:luzArbolitoNav 4.2s ease-in-out infinite;
-  animation-delay:var(--delay, 0s);
+  transition:color .14s ease, background .14s ease, transform .14s ease, border-color .14s ease, box-shadow .14s ease;
 }
 nav a:hover{
-  animation-play-state:paused;
   color:#fff;
-  background:rgba(255,255,255,.12);
-  border-color:rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.42);
   transform:translateY(-1px);
 }
-nav:hover a{
-  animation-play-state:paused;
-}
 
-/* Colores alternados tipo luces de arbolito de Navidad */
-nav a:nth-child(7n + 1){ --luz-color:#FACC15; --luz-glow:rgba(250,204,21,.65); --luz-bg:rgba(250,204,21,.16); --delay:0s; }
-nav a:nth-child(7n + 2){ --luz-color:#F87171; --luz-glow:rgba(248,113,113,.65); --luz-bg:rgba(248,113,113,.16); --delay:.6s; }
-nav a:nth-child(7n + 3){ --luz-color:#4ADE80; --luz-glow:rgba(74,222,128,.65); --luz-bg:rgba(74,222,128,.16); --delay:1.2s; }
-nav a:nth-child(7n + 4){ --luz-color:#38BDF8; --luz-glow:rgba(56,189,248,.65); --luz-bg:rgba(56,189,248,.16); --delay:1.8s; }
-nav a:nth-child(7n + 5){ --luz-color:#F472B6; --luz-glow:rgba(244,114,182,.65); --luz-bg:rgba(244,114,182,.16); --delay:2.4s; }
-nav a:nth-child(7n + 6){ --luz-color:#FBBF24; --luz-glow:rgba(251,191,36,.65); --luz-bg:rgba(251,191,36,.16); --delay:3.0s; }
-nav a:nth-child(7n + 7){ --luz-color:#A78BFA; --luz-glow:rgba(167,139,250,.65); --luz-bg:rgba(167,139,250,.16); --delay:3.6s; }
-
-@keyframes luzArbolitoNav{
-  0%, 14%, 100%{
-    color:#C6D3E8;
-    background:rgba(255,255,255,.02);
-    border-color:rgba(255,255,255,.06);
-    box-shadow:none;
-    text-shadow:none;
-  }
-  4%, 8%{
-    color:#FFFFFF;
-    background:var(--luz-bg);
-    border-color:var(--luz-color);
-    box-shadow:0 0 14px var(--luz-glow), inset 0 0 10px var(--luz-bg);
-    text-shadow:0 0 10px var(--luz-glow);
-  }
+/* Estado encendido automático tipo luz navideña */
+nav a.luz-encendida{
+  color:#FFFFFF;
+  background:var(--luz-bg, rgba(250,204,21,.22));
+  border-color:var(--luz-color, #FACC15);
+  box-shadow:0 0 18px var(--luz-glow, rgba(250,204,21,.85)), 0 0 32px var(--luz-bg, rgba(250,204,21,.35)), inset 0 0 12px var(--luz-bg, rgba(250,204,21,.25));
+  text-shadow:0 0 12px var(--luz-glow, rgba(250,204,21,.9));
 }
 
 /* ---------- Servicios (cards) ---------- */
@@ -541,7 +518,7 @@ footer p{ margin:6px 0; }
   .logo-text{ font-size:.72em; }
 }
 @media(prefers-reduced-motion:reduce){
-  nav a{ animation:none; }
+  nav a{ transition:none; }
 }
 </style>
 </head>
@@ -813,34 +790,3 @@ footer p{ margin:6px 0; }
       <a class="btn-whatsapp"
          href="https://wa.me/543513139253?text=Hola,%20necesito%20ayuda%20con%20mi%20equipo."
          target="_blank">💬 Contactar por WhatsApp</a>
-
-      <br>
-      <a class="btn-volver" href="#top">↑ Volver al inicio</a>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <p class="fw-mark">Servicio Técnico Especializado en Córdoba · Reparación Garantizada</p>
-  <p>López y Planes 4068 · Altamira, Córdoba · Tel: 351 6953057 / 351 3139253</p>
-  <p>© 2026 · Servicio Técnico Especializado en Córdoba. Todos los derechos reservados.</p>
-</footer>
-
-<script>
-  // Animación de aparición al hacer scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => io.observe(el));
-
-  // Sombra del nav al hacer scroll
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 12);
-  }, { passive: true });
-</script>
-</body>
-</html>
