@@ -305,7 +305,7 @@ nav{
   position:sticky;
   top:var(--ribbon-h);
   z-index:50;
-  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 10px;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 10px;
   padding:13px 18px;
   background:rgba(11,18,32,.86);
   backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
@@ -315,31 +315,14 @@ nav{
 nav.scrolled{ box-shadow:0 16px 40px -20px rgba(0,0,0,.85); }
 .nav-brand{
   font-family:'Sora',system-ui,sans-serif;
-  font-weight:800; letter-spacing:.06em; color:#fff;
+  font-weight:800; letter-spacing:.06em; color:#fff !important;
 }
 nav a{
-  position:relative;
   font-weight:600; font-size:.9rem; color:#C6D3E8;
   padding:9px 15px; border-radius:10px;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.02);
-  transition:color .14s ease, background .14s ease, transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+  transition:color .2s ease, background .2s ease;
 }
-nav a:hover{
-  color:#fff;
-  background:rgba(255,255,255,.14);
-  border-color:rgba(255,255,255,.42);
-  transform:translateY(-1px);
-}
-
-/* Estado encendido automático tipo luz navideña */
-nav a.luz-encendida{
-  color:#FFFFFF;
-  background:var(--luz-bg, rgba(250,204,21,.22));
-  border-color:var(--luz-color, #FACC15);
-  box-shadow:0 0 18px var(--luz-glow, rgba(250,204,21,.85)), 0 0 32px var(--luz-bg, rgba(250,204,21,.35)), inset 0 0 12px var(--luz-bg, rgba(250,204,21,.25));
-  text-shadow:0 0 12px var(--luz-glow, rgba(250,204,21,.9));
-}
+nav a:hover{ color:#fff; background:rgba(255,255,255,.08); }
 
 /* ---------- Servicios (cards) ---------- */
 .services-grid{
@@ -510,15 +493,13 @@ footer p{ margin:6px 0; }
   .section{ padding:58px 0 10px; scroll-margin-top:135px; }
   .services-grid{ grid-template-columns:1fr; }
   .contact-inner{ padding:28px 22px; }
-  nav{ gap:6px 8px; padding:12px 10px; }
+  .nav-brand{ display:none; }
+  nav{ gap:4px 8px; padding:12px 10px; }
   nav a{ font-size:.9rem; padding:9px 15px; }
 }
 @media(max-width:600px){
   header .logo{ font-size:1.12rem; }
   .logo-text{ font-size:.72em; }
-}
-@media(prefers-reduced-motion:reduce){
-  nav a{ transition:none; }
 }
 </style>
 </head>
@@ -592,7 +573,7 @@ footer p{ margin:6px 0; }
 
 <!-- NAV -->
 <nav>
-  <a class="nav-brand" href="#top">Inicio</a>
+  <a class="nav-brand" href="#top">Volver al Inicio</a>
   <a href="#servicios">Servicios</a>
   <a href="#por-que">Por qué elegirnos</a>
   <a href="auditoria.html">Auditoría Web</a>
@@ -790,3 +771,34 @@ footer p{ margin:6px 0; }
       <a class="btn-whatsapp"
          href="https://wa.me/543513139253?text=Hola,%20necesito%20ayuda%20con%20mi%20equipo."
          target="_blank">💬 Contactar por WhatsApp</a>
+
+      <br>
+      <a class="btn-volver" href="#top">↑ Volver al inicio</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="fw-mark">Servicio Técnico Especializado en Córdoba · Reparación Garantizada</p>
+  <p>López y Planes 4068 · Altamira, Córdoba · Tel: 351 6953057 / 351 3139253</p>
+  <p>© 2026 · Servicio Técnico Especializado en Córdoba. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  // Animación de aparición al hacer scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Sombra del nav al hacer scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  }, { passive: true });
+</script>
+</body>
+</html>
