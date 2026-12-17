@@ -352,18 +352,20 @@ footer{
       id: "fuente-ejemplo-2",
       nombre: "Fuente Raptor 650W 80 Plus Bronze",
       etiqueta: "Fuente 650W",
-      resumen: "La fuente Raptor Volt de 650W tiene formato ATX, certificación 80 Plus Bronze y acabado negro",
+      resumen: "La fuente Raptor Volt de 650W tiene formato ATX, certificación 80 Plus Bronze y acabado negro con cableado full modular.",
       precioBase: 73000,
       imagen: "img/Raptor-650.jpeg",
       especificaciones: {
-        descripcion: "Fuente de alimentación para PC de escritorio. Completá esta descripción cuando cargues el modelo.",
+        descripcion: "La fuente Raptor Volt de 650W tiene formato ATX, certificación 80 Plus Bronze y acabado negro. Su cableado totalmente modular permite conectar solo los cables que necesita el equipo, lo que facilita el armado y la organización dentro del gabinete. La salida de +12 V admite una carga máxima de 52 A y la entrada de CA funciona a 50–60 Hz.",
         principales: [
           ["Formato", "ATX"],
-          ["Potencia", "A completar"],
-          ["Certificación", "A completar"],
-          ["Cableado", "A completar"],
-          ["Conectores GPU / PCIe", "A completar"],
-          ["Conectores CPU", "A completar"]
+          ["Potencia", "650 W"],
+          ["Certificación", "80+ Bronze"],
+          ["Cableado", "Full Modular"],
+          ["Salida +12 V", "52 A máx."],
+          ["Entrada CA", "50–60 Hz"],
+          ["Color", "Negro"],
+          ["Iluminación", "Sin Iluminación"]
         ]
       }
     },
@@ -371,140 +373,4 @@ footer{
       id: "fuente-ejemplo-3",
       nombre: "Fuente ATX (Completar modelo 3)",
       etiqueta: "Fuentes · A completar",
-      resumen: "Completá los datos de esta tercera fuente (potencia, certificación, conectores y uso).",
-      precioBase: "SIN STOCK",
-      imagen: "img/fuente-ejemplo-3.jpeg",
-      especificaciones: {
-        descripcion: "Fuente de alimentación para PC de escritorio. Completá esta descripción cuando cargues el modelo.",
-        principales: [
-          ["Formato", "ATX"],
-          ["Potencia", "A completar"],
-          ["Certificación", "A completar"],
-          ["Cableado", "A completar"],
-          ["Conectores GPU / PCIe", "A completar"],
-          ["Conectores CPU", "A completar"]
-        ]
-      }
-    }
-  ];
-
-  const formatoARS = new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0
-  });
-
-  function obtenerPrecioFinal(precioBase) {
-    return Math.round(Number(precioBase) * FACTOR_PRECIO);
-  }
-
-  function renderListaItems(items) {
-    return `<ul class="specs-lista">${
-      items.map(([label, val]) => `<li><strong>${label}:</strong> ${val}</li>`).join("")
-    }</ul>`;
-  }
-
-  function abrirEspecificaciones(prodId) {
-    const prod = PRODUCTOS.find(p => p.id === prodId);
-    if (!prod) return;
-
-    const backdrop = document.getElementById("specsModalBackdrop");
-    const titleEl = document.getElementById("specsModalTitle");
-    const bodyEl = document.getElementById("specsModalBody");
-
-    titleEl.textContent = `${prod.nombre} — Especificaciones técnicas`;
-
-    if (!prod.especificaciones) {
-      bodyEl.innerHTML = `
-        <div class="specs-bloque">
-          <h4>Descripción</h4>
-          <p>${prod.resumen} Consultanos por ficha técnica completa y compatibilidad con tu equipo.</p>
-        </div>
-      `;
-    } else {
-      const spec = prod.especificaciones;
-      bodyEl.innerHTML = `
-        <div class="specs-bloque">
-          <h4>Descripción</h4>
-          <p>${spec.descripcion}</p>
-        </div>
-        <div class="specs-bloque">
-          <h4>Especificaciones principales</h4>
-          ${renderListaItems(spec.principales)}
-        </div>
-      `;
-    }
-
-    backdrop.classList.add("open");
-  }
-
-  function cerrarEspecificaciones() {
-    document.getElementById("specsModalBackdrop").classList.remove("open");
-  }
-
-  function renderCatalogo() {
-    const grid = document.getElementById("catalogoGrid");
-    grid.innerHTML = PRODUCTOS.map(prod => {
-      const precioNum = Number(prod.precioBase);
-      const tienePrecioNumerico =
-        prod.precioBase !== "" &&
-        prod.precioBase !== null &&
-        prod.precioBase !== undefined &&
-        !Number.isNaN(precioNum);
-      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(precioNum) : null;
-      const textoPrecio = tienePrecioNumerico
-        ? formatoARS.format(precioFinal)
-        : String(prod.precioBase || "SIN STOCK");
-      const etiquetaPrecio = tienePrecioNumerico ? "Precio" : "Estado";
-      const clasePrecio = tienePrecioNumerico ? "precio-final" : "precio-final sin-stock";
-      const textoConsulta = tienePrecioNumerico
-        ? `Hola! Quiero consultar por ${prod.nombre} (${textoPrecio})`
-        : `Hola! Quiero consultar disponibilidad por ${prod.nombre} (${textoPrecio})`;
-      const msg = encodeURIComponent(textoConsulta);
-
-      return `
-        <article class="card-prod">
-          <div>
-            <div class="card-thumb">
-              <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
-            </div>
-            <span class="badge-gama">${prod.etiqueta}</span>
-            <h3>${prod.nombre}</h3>
-            <p>${prod.resumen}</p>
-            <button type="button" class="btn-specs" data-prod-id="${prod.id}">
-              Especificaciones técnicas
-            </button>
-          </div>
-          <div>
-            <div class="precio-box">
-              <span class="precio-etiqueta">${etiquetaPrecio}</span>
-              <span class="${clasePrecio}">${textoPrecio}</span>
-            </div>
-            <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">
-              Consultar por WhatsApp
-            </a>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    document.querySelectorAll(".btn-specs").forEach(btn => {
-      const id = btn.dataset.prodId;
-      btn.addEventListener("click", () => abrirEspecificaciones(id));
-      btn.addEventListener("mouseenter", () => abrirEspecificaciones(id));
-      btn.addEventListener("focus", () => abrirEspecificaciones(id));
-    });
-  }
-
-  document.getElementById("btnCerrarSpecs").addEventListener("click", cerrarEspecificaciones);
-  document.getElementById("specsModalBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "specsModalBackdrop") cerrarEspecificaciones();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") cerrarEspecificaciones();
-  });
-
-  renderCatalogo();
-</script>
-</body>
-</html>
+      resumen: "Completá los datos de esta tercera fuente (potencia
