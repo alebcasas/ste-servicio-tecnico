@@ -296,7 +296,7 @@ footer{
   <section class="cat-panel">
     <h2>Fuentes de <span class="grad-text">Poder</span></h2>
     <p>
-      Cargá acá tus modelos de fuentes. Podés usar números en <code>precioBase</code> o <code>"SIN STOCK"</code> cuando no haya disponibilidad.
+      Cargá acá tus modelos de fuentes. Podés usar números en <code>precioBase</code> (se aplica +25% con <code>FACTOR_PRECIO = 1.25</code>) o <code>"SIN STOCK"</code> cuando no haya disponibilidad.
     </p>
   </section>
 
@@ -319,23 +319,70 @@ footer{
 </footer>
 
 <script>
+  // Recargo del 25% sobre precioBase (igual que en placas de video)
   const FACTOR_PRECIO = 1.25;
 
   // Ejemplo base: agregá o editá modelos acá
   const PRODUCTOS = [
     {
-      id: "fuente-ejemplo-1",
+      id: "fuente-lnz-550w-sx550-ts",
       nombre: "Fuente LNZ 550W SX550-TS",
       etiqueta: "Fuentes · 550W",
-      resumen: "La fuente LNZ SX550-TS de 550W tiene formato ATX y está diseñada para computadoras de escritorio con procesadores Intel o AMD. Entrega 32 A en la línea de +12 V y cuenta con un ventilador de 80 mm, cableado fijo con cables planos negros, un conector de 20+4 pines para la placa madre, uno de 4 pines para el CPU y dos conectores SATA.",
+      resumen: "La fuente LNZ SX550-TS de 550W tiene formato ATX y está diseñada para computadoras de escritorio con procesadores Intel o AMD.",
       precioBase: 25000,
       imagen: "img/Lnz-550.jpeg",
       especificaciones: {
-        descripcion: "Fuente de alimentación para equipos de oficina o upgrades moderados.",
+        descripcion: "La fuente LNZ SX550-TS de 550W tiene formato ATX y está diseñada para computadoras de escritorio con procesadores Intel o AMD. Entrega 32 A en la línea de +12 V y cuenta con un ventilador de 80 mm, cableado fijo con cables planos negros, un conector de 20+4 pines para la placa madre, uno de 4 pines para el CPU y dos conectores SATA.",
         principales: [
-          ["Potencia", "550 W"],
           ["Formato", "ATX"],
-          ["Conectores", "24 pines · CPU · PCIe"]
+          ["Potencia", "550 W"],
+          ["Certificación", "Sin Certificación"],
+          ["Cableado", "Fijo"],
+          ["PCIe", "No"],
+          ["Conectores PCIe", "No"],
+          ["Conectores GPU", "No"],
+          ["Conectores CPU", "1x 4 pines"],
+          ["Espesor del radiador", "2"],
+          ["Color", "Gris"],
+          ["Iluminación", "Sin Iluminación"]
+        ]
+      }
+    },
+    {
+      id: "fuente-ejemplo-2",
+      nombre: "Fuente ATX (Completar modelo 2)",
+      etiqueta: "Fuentes · A completar",
+      resumen: "Completá los datos de esta segunda fuente (potencia, certificación, conectores y uso).",
+      precioBase: "SIN STOCK",
+      imagen: "img/fuente-ejemplo-2.jpeg",
+      especificaciones: {
+        descripcion: "Fuente de alimentación para PC de escritorio. Completá esta descripción cuando cargues el modelo.",
+        principales: [
+          ["Formato", "ATX"],
+          ["Potencia", "A completar"],
+          ["Certificación", "A completar"],
+          ["Cableado", "A completar"],
+          ["Conectores GPU / PCIe", "A completar"],
+          ["Conectores CPU", "A completar"]
+        ]
+      }
+    },
+    {
+      id: "fuente-ejemplo-3",
+      nombre: "Fuente ATX (Completar modelo 3)",
+      etiqueta: "Fuentes · A completar",
+      resumen: "Completá los datos de esta tercera fuente (potencia, certificación, conectores y uso).",
+      precioBase: "SIN STOCK",
+      imagen: "img/fuente-ejemplo-3.jpeg",
+      especificaciones: {
+        descripcion: "Fuente de alimentación para PC de escritorio. Completá esta descripción cuando cargues el modelo.",
+        principales: [
+          ["Formato", "ATX"],
+          ["Potencia", "A completar"],
+          ["Certificación", "A completar"],
+          ["Cableado", "A completar"],
+          ["Conectores GPU / PCIe", "A completar"],
+          ["Conectores CPU", "A completar"]
         ]
       }
     }
@@ -348,7 +395,7 @@ footer{
   });
 
   function obtenerPrecioFinal(precioBase) {
-    return Math.round(precioBase * FACTOR_PRECIO);
+    return Math.round(Number(precioBase) * FACTOR_PRECIO);
   }
 
   function renderListaItems(items) {
@@ -398,8 +445,13 @@ footer{
   function renderCatalogo() {
     const grid = document.getElementById("catalogoGrid");
     grid.innerHTML = PRODUCTOS.map(prod => {
-      const tienePrecioNumerico = typeof prod.precioBase === "number" && !Number.isNaN(prod.precioBase);
-      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(prod.precioBase) : null;
+      const precioNum = Number(prod.precioBase);
+      const tienePrecioNumerico =
+        prod.precioBase !== "" &&
+        prod.precioBase !== null &&
+        prod.precioBase !== undefined &&
+        !Number.isNaN(precioNum);
+      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(precioNum) : null;
       const textoPrecio = tienePrecioNumerico
         ? formatoARS.format(precioFinal)
         : String(prod.precioBase || "SIN STOCK");
