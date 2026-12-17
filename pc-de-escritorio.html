@@ -372,3 +372,127 @@ footer{
           ["Conectividad", "Wi-Fi: Sí · Ethernet: Sí · Bluetooth: No · HDMI: Sí"],
           ["Puertos", "HDMI: Sí · USB 2.0: Sí · Audio/Mic 3.5 mm: Sí"],
           ["Sistema operativo", "No incluido · Compatible con Windows 11"],
+          ["Uso recomendado", "Gaming: Medio · Hogar y oficina: Dedicado · Arquitectura, diseño y edición: Medio"]
+        ]
+      }
+    },
+    {
+      id: "pc-reac-ejemplo-1",
+      nombre: "PC Reacondicionada Oficina (Ejemplo)",
+      condicion: "reacondicionada",
+      etiqueta: "PC de Escritorio · Reacondicionada",
+      resumen: "Reemplazá este ejemplo por tus equipos reacondicionados disponibles.",
+      precioBase: "SIN STOCK",
+      imagen: "img/pc-reac-ejemplo.jpeg",
+      especificaciones: {
+        descripcion: "Equipo reacondicionado, limpiado, revisado y configurado para trabajo diario.",
+        principales: [
+          ["Estado", "Reacondicionada"],
+          ["Procesador", "A completar"],
+          ["Memoria RAM", "A completar"],
+          ["Almacenamiento", "SSD A completar"]
+        ]
+      }
+    }
+  ];
+
+  const formatoARS = new Intl.NumberFormat("es-AR", {
+    style: "currency", currency: "ARS", maximumFractionDigits: 0
+  });
+
+  function obtenerPrecioFinal(precioBase) {
+    return Math.round(Number(precioBase) * FACTOR_PRECIO);
+  }
+
+  function renderListaItems(items) {
+    return `<ul class="specs-lista">${
+      items.map(([label, val]) => `<li><strong>${label}:</strong> ${val}</li>`).join("")
+    }</ul>`;
+  }
+
+  function abrirEspecificaciones(prodId) {
+    const prod = PRODUCTOS.find(p => p.id === prodId);
+    if (!prod) return;
+    const backdrop = document.getElementById("specsModalBackdrop");
+    document.getElementById("specsModalTitle").textContent = `${prod.nombre} — Especificaciones técnicas`;
+    const spec = prod.especificaciones;
+    document.getElementById("specsModalBody").innerHTML = spec
+      ? `<div class="specs-bloque"><h4>Descripción</h4><p>${spec.descripcion}</p></div>
+         <div class="specs-bloque"><h4>Especificaciones principales</h4>${renderListaItems(spec.principales)}</div>`
+      : `<div class="specs-bloque"><h4>Descripción</h4><p>${prod.resumen}</p></div>`;
+    backdrop.classList.add("open");
+  }
+
+  function cerrarEspecificaciones() {
+    document.getElementById("specsModalBackdrop").classList.remove("open");
+  }
+
+  function renderCatalogo(condicion = "todas") {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.condicion === condicion);
+    });
+
+    const lista = condicion === "todas"
+      ? PRODUCTOS
+      : PRODUCTOS.filter(p => p.condicion === condicion);
+
+    const grid = document.getElementById("catalogoGrid");
+    if (!lista.length) {
+      grid.innerHTML = `<p style="color:var(--muted);">No hay equipos cargados en este filtro por el momento.</p>`;
+      return;
+    }
+
+    grid.innerHTML = lista.map(prod => {
+      const precioNum = Number(prod.precioBase);
+      const tienePrecioNumerico = prod.precioBase !== "" && prod.precioBase !== null && prod.precioBase !== undefined && !Number.isNaN(precioNum);
+      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(precioNum) : null;
+      const textoPrecio = tienePrecioNumerico ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
+      const etiquetaPrecio = tienePrecioNumerico ? "Precio" : "Estado";
+      const clasePrecio = tienePrecioNumerico ? "precio-final" : "precio-final sin-stock";
+      const textoConsulta = tienePrecioNumerico
+        ? `Hola! Quiero consultar por ${prod.nombre} (${textoPrecio})`
+        : `Hola! Quiero consultar disponibilidad por ${prod.nombre} (${textoPrecio})`;
+      const msg = encodeURIComponent(textoConsulta);
+
+      return `
+        <article class="card-prod">
+          <div>
+            <div class="card-thumb"><img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy"></div>
+            <span class="badge-gama">${prod.etiqueta}</span>
+            <h3>${prod.nombre}</h3>
+            <p>${prod.resumen}</p>
+            <button type="button" class="btn-specs" data-prod-id="${prod.id}">Especificaciones técnicas</button>
+          </div>
+          <div>
+            <div class="precio-box">
+              <span class="precio-etiqueta">${etiquetaPrecio}</span>
+              <span class="${clasePrecio}">${textoPrecio}</span>
+            </div>
+            <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".btn-specs").forEach(btn => {
+      const id = btn.dataset.prodId;
+      btn.addEventListener("click", () => abrirEspecificaciones(id));
+      btn.addEventListener("mouseenter", () => abrirEspecificaciones(id));
+      btn.addEventListener("focus", () => abrirEspecificaciones(id));
+    });
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => renderCatalogo(btn.dataset.condicion));
+  });
+
+  document.getElementById("btnCerrarSpecs").addEventListener("click", cerrarEspecificaciones);
+  document.getElementById("specsModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "specsModalBackdrop") cerrarEspecificaciones();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarEspecificaciones(); });
+
+  renderCatalogo("todas");
+</script>
+</body>
+</html>
