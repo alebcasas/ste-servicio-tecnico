@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233B82F6'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EABC%3C/text%3E%3C/svg%3E">
+
+<title>Mouses | Servicio Técnico Especializado en Córdoba</title>
+<meta name="description" content="Mouses para PC y notebooks en Servicio Técnico Especializado en Córdoba. Consultá modelos, DPI y disponibilidad.">
+
+<style>
+:root{
+  --bg:#0B1220; --bg-2:#0C1426;
+  --surface:rgba(255,255,255,.045);
+  --border:rgba(148,180,255,.14);
+  --border-strong:rgba(148,180,255,.30);
+  --text:#E8EEF8; --muted:#93A3B8;
+  --cyan:#22D3EE; --blue:#3B82F6; --violet:#8B5CF6;
+  --grad:linear-gradient(135deg,#22D3EE 0%,#3B82F6 55%,#8B5CF6 100%);
+  --ribbon-h:39px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:clip;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(59,130,246,.16), transparent 60%),
+    radial-gradient(700px 420px at -10% 12%, rgba(139,92,246,.12), transparent 60%);
+}
+a{ text-decoration:none; color:inherit; }
+
+.container{ max-width:1040px; margin:0 auto; padding:0 22px; }
+.grad-text{
+  background:var(--grad);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+
+.promo-ribbon{
+  position:sticky; top:0; z-index:60;
+  height:var(--ribbon-h); max-width:100%;
+  display:flex; align-items:center;
+  background:linear-gradient(90deg,#0891b2 0%,#2563eb 50%,#7c3aed 100%);
+  color:#fff; border-bottom:1px solid rgba(255,255,255,.22);
+  overflow:hidden; white-space:nowrap;
+}
+.promo-track{
+  display:inline-flex; align-items:center; width:max-content;
+  animation:promo-marquee-rtl 22s linear infinite;
+}
+.promo-item{
+  display:inline-flex; align-items:center; gap:12px; padding-right:36px;
+  font-family:'Sora',system-ui,sans-serif; font-size:.78rem; font-weight:700;
+  letter-spacing:.08em; text-transform:uppercase;
+}
+.promo-pill{
+  background:rgba(11,18,32,.32); border:1px solid rgba(255,255,255,.28);
+  padding:2px 9px; border-radius:999px;
+}
+@keyframes promo-marquee-rtl{
+  0%{ transform:translateX(0); }
+  100%{ transform:translateX(-50%); }
+}
+
+header{
+  text-align:center; padding:68px 20px 56px;
+}
+header .logo{
+  display:flex; align-items:center; justify-content:center; gap:13px;
+  font-family:'Sora',system-ui,sans-serif; font-weight:800; font-size:1.25rem;
+}
+.logo-icon{
+  width:52px; height:52px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--grad); color:#fff; font-size:.95rem; letter-spacing:.1em;
+}
+.logo-text small{ display:block; font-size:.62em; font-weight:500; font-family:'Inter',sans-serif; color:var(--muted); }
+header h1{
+  max-width:820px; margin:24px auto 12px;
+  font-family:'Sora',system-ui,sans-serif;
+  font-size:clamp(1.9rem,4.8vw,3.1rem); line-height:1.15; font-weight:800;
+}
+header p.subtitulo{ max-width:680px; margin:0 auto; color:var(--muted); font-size:1.02rem; }
+
+nav{
+  position:sticky; top:var(--ribbon-h); z-index:50;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 8px;
+  padding:12px 18px;
+  background:rgba(11,18,32,.86); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  font-family:'Inter',system-ui,sans-serif;
+  font-weight:600; font-size:.88rem; color:#C6D3E8;
+  padding:7px 12px; border-radius:10px;
+}
+nav a:hover{ color:#fff; background:rgba(255,255,255,.08); }
+nav a.active{
+  background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif; font-weight:700;
+}
+
+.cat-panel{
+  background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.02));
+  border:1px solid var(--border-strong); border-radius:18px;
+  padding:22px 24px; margin:34px 0 26px;
+}
+.cat-panel h2{ margin:0 0 8px; font-family:'Sora',system-ui,sans-serif; font-size:1.25rem; }
+.cat-panel p{ margin:0; color:var(--muted); font-size:.93rem; }
+
+.grid-productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:20px;
+}
+.card-prod{
+  background:linear-gradient(180deg,var(--surface),rgba(255,255,255,.02));
+  border:1px solid var(--border); border-radius:18px;
+  padding:20px; display:flex; flex-direction:column; justify-content:space-between;
+  transition:transform .25s ease, border-color .25s ease;
+}
+.card-prod:hover{ transform:translateY(-4px); border-color:var(--border-strong); }
+.card-thumb{
+  height:170px; border-radius:12px;
+  background:rgba(12,20,38,.9); border:1px solid rgba(148,180,255,.1);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:14px; overflow:hidden;
+}
+.card-thumb img{ width:100%; height:100%; object-fit:contain; }
+.badge-gama{
+  font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--cyan); margin-bottom:6px; display:block;
+}
+.card-prod h3{ margin:0 0 6px; font-family:'Sora',system-ui,sans-serif; font-size:1.05rem; }
+.card-prod p{ margin:0 0 12px; color:var(--muted); font-size:.88rem; }
+
+.btn-specs{
+  margin-bottom:14px;
+  background:rgba(34,211,238,.08);
+  border:1px solid var(--border-strong);
+  color:var(--cyan);
+  font-family:'Sora',system-ui,sans-serif;
+  font-weight:700; font-size:.82rem;
+  padding:8px 12px; border-radius:10px;
+  cursor:pointer; transition:.2s ease;
+}
+.btn-specs:hover, .btn-specs:focus-visible{
+  background:rgba(34,211,238,.18);
+  border-color:var(--cyan);
+  color:#fff;
+  outline:none;
+}
+
+.precio-box{
+  border-top:1px solid var(--border); padding-top:12px;
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+}
+.precio-etiqueta{ font-size:.78rem; color:var(--muted); }
+.precio-final{
+  font-family:'Sora',system-ui,sans-serif; font-size:1.22rem; font-weight:800; color:#fff;
+}
+.precio-final.sin-stock{
+  color:#F87171;
+  font-size:1.05rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.btn-consultar{
+  margin-top:14px; display:inline-block; text-align:center;
+  background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif;
+  font-weight:700; font-size:.86rem; padding:10px 14px; border-radius:11px;
+}
+
+.specs-modal-backdrop{
+  position:fixed; inset:0; z-index:120;
+  background:rgba(4,9,18,.78);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+.specs-modal-backdrop.open{ display:flex; }
+.specs-modal{
+  width:100%; max-width:680px; max-height:84vh; overflow-y:auto;
+  background:#0D1629;
+  border:1px solid var(--border-strong);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  color:var(--text);
+}
+.specs-modal-header{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+  border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:16px;
+}
+.specs-modal-header h3{ margin:0; font-family:'Sora',system-ui,sans-serif; font-size:1.2rem; }
+.btn-cerrar-specs{
+  background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text);
+  border-radius:10px; padding:6px 12px; font-family:'Sora',system-ui,sans-serif;
+  font-size:.82rem; font-weight:700; cursor:pointer;
+}
+.btn-cerrar-specs:hover{ background:rgba(255,255,255,.14); }
+.specs-bloque{ margin-bottom:18px; }
+.specs-bloque h4{ margin:0 0 8px; font-family:'Sora',system-ui,sans-serif; font-size:.95rem; color:var(--cyan); }
+.specs-bloque p{ margin:0; color:var(--muted); font-size:.9rem; white-space:pre-line; }
+.specs-lista{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px 14px;
+}
+.specs-lista li{
+  background:rgba(255,255,255,.03); border:1px solid rgba(148,180,255,.1);
+  border-radius:10px; padding:8px 12px; font-size:.86rem;
+}
+.specs-lista strong{ color:#fff; }
+
+footer{
+  margin-top:76px; border-top:1px solid var(--border);
+  text-align:center; padding:34px 20px 44px; font-size:.88rem; color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="promo-ribbon" role="region" aria-label="Servicios destacados">
+  <div class="promo-track">
+    <span class="promo-item">
+      <span class="promo-pill">MOUSES</span>
+      <span>✦</span>
+      <span>PRECISIÓN Y COMODIDAD</span>
+      <span>✦</span>
+      <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
+      <span>✦</span>
+    </span>
+    <span class="promo-item" aria-hidden="true">
+      <span class="promo-pill">MOUSES</span>
+      <span>✦</span>
+      <span>PRECISIÓN Y COMODIDAD</span>
+      <span>✦</span>
+      <span class="promo-pill">ALTAMIRA, CÓRDOBA</span>
+      <span>✦</span>
+    </span>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">STE</div>
+    <div class="logo-text">Servicio Técnico Especializado<small>López y Planes 4068 · Altamira, Córdoba</small></div>
+  </div>
+  <h1>Mouses para <span class="grad-text">PC</span></h1>
+  <p class="subtitulo">
+    Modelos cableados e inalámbricos para trabajo, estudio o gaming.
+  </p>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="productos.html">Productos</a>
+  <a href="gpus.html">Placas de Video</a>
+  <a href="fuentes.html">Fuentes</a>
+  <a href="memorias.html">Memorias</a>
+  <a href="teclados.html">Teclados</a>
+  <a href="mouses.html" class="active">Mouses</a>
+  <a href="discos.html">Discos</a>
+  <a href="monitores.html">Monitores</a>
+  <a href="pc-de-escritorio.html">PC de Escritorio</a>
+  <a href="index.html#contacto">Contacto</a>
+</nav>
+
+<main class="container">
+  <section class="cat-panel">
+    <h2>Mouses</h2>
+    <p>
+      Cargá acá tus mouses. Podés usar números en <code>precioBase</code> o <code>"SIN STOCK"</code> cuando no haya disponibilidad.
+    </p>
+  </section>
+
+  <section class="grid-productos" id="catalogoGrid" aria-live="polite"></section>
+</main>
+
+<div class="specs-modal-backdrop" id="specsModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="specsModalTitle">
+  <div class="specs-modal" id="specsModal">
+    <div class="specs-modal-header">
+      <h3 id="specsModalTitle">Especificaciones técnicas</h3>
+      <button type="button" class="btn-cerrar-specs" id="btnCerrarSpecs" aria-label="Cerrar especificaciones">✕ Cerrar</button>
+    </div>
+    <div id="specsModalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Servicio Técnico Especializado en Córdoba</strong> · López y Planes 4068, Altamira</p>
+  <p>© 2026 · Consultas al 📞 351 6953057 / 351 3139253</p>
+</footer>
+
+<script>
+  const FACTOR_PRECIO = 1.25;
+
+  const PRODUCTOS = [
+    {
+      id: "mouse-ejemplo-1",
+      nombre: "Mouse Óptico USB / Wireless (Ejemplo)",
+      etiqueta: "Mouses · Oficina",
+      resumen: "Reemplazá este modelo de ejemplo por los mouses que tengas en stock.",
+      precioBase: "SIN STOCK",
+      imagen: "img/mouse-ejemplo.jpeg",
+      especificaciones: {
+        descripcion: "Mouse ergonómico para uso cotidiano en PC o notebook.",
+        principales: [
+          ["Conexión", "USB / 2.4 GHz"],
+          ["Sensor", "Óptico"],
+          ["Uso", "Oficina / Hogar"]
+        ]
+      }
+    }
+  ];
+
+  const formatoARS = new Intl.NumberFormat("es-AR", {
+    style: "currency", currency: "ARS", maximumFractionDigits: 0
+  });
+
+  function obtenerPrecioFinal(precioBase) {
+    return Math.round(precioBase * FACTOR_PRECIO);
+  }
+
+  function renderListaItems(items) {
+    return `<ul class="specs-lista">${
+      items.map(([label, val]) => `<li><strong>${label}:</strong> ${val}</li>`).join("")
+    }</ul>`;
+  }
+
+  function abrirEspecificaciones(prodId) {
+    const prod = PRODUCTOS.find(p => p.id === prodId);
+    if (!prod) return;
+    const backdrop = document.getElementById("specsModalBackdrop");
+    document.getElementById("specsModalTitle").textContent = `${prod.nombre} — Especificaciones técnicas`;
+    const spec = prod.especificaciones;
+    document.getElementById("specsModalBody").innerHTML = spec
+      ? `<div class="specs-bloque"><h4>Descripción</h4><p>${spec.descripcion}</p></div>
+         <div class="specs-bloque"><h4>Especificaciones principales</h4>${renderListaItems(spec.principales)}</div>`
+      : `<div class="specs-bloque"><h4>Descripción</h4><p>${prod.resumen}</p></div>`;
+    backdrop.classList.add("open");
+  }
+
+  function cerrarEspecificaciones() {
+    document.getElementById("specsModalBackdrop").classList.remove("open");
+  }
+
+  function renderCatalogo() {
+    const grid = document.getElementById("catalogoGrid");
+    grid.innerHTML = PRODUCTOS.map(prod => {
+      const tienePrecioNumerico = typeof prod.precioBase === "number" && !Number.isNaN(prod.precioBase);
+      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(prod.precioBase) : null;
+      const textoPrecio = tienePrecioNumerico ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
+      const etiquetaPrecio = tienePrecioNumerico ? "Precio" : "Estado";
+      const clasePrecio = tienePrecioNumerico ? "precio-final" : "precio-final sin-stock";
+      const textoConsulta = tienePrecioNumerico
+        ? `Hola! Quiero consultar por ${prod.nombre} (${textoPrecio})`
+        : `Hola! Quiero consultar disponibilidad por ${prod.nombre} (${textoPrecio})`;
+      const msg = encodeURIComponent(textoConsulta);
+
+      return `
+        <article class="card-prod">
+          <div>
+            <div class="card-thumb"><img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy"></div>
+            <span class="badge-gama">${prod.etiqueta}</span>
+            <h3>${prod.nombre}</h3>
+            <p>${prod.resumen}</p>
+            <button type="button" class="btn-specs" data-prod-id="${prod.id}">Especificaciones técnicas</button>
+          </div>
+          <div>
+            <div class="precio-box">
+              <span class="precio-etiqueta">${etiquetaPrecio}</span>
+              <span class="${clasePrecio}">${textoPrecio}</span>
+            </div>
+            <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".btn-specs").forEach(btn => {
+      const id = btn.dataset.prodId;
+      btn.addEventListener("click", () => abrirEspecificaciones(id));
+      btn.addEventListener("mouseenter", () => abrirEspecificaciones(id));
+      btn.addEventListener("focus", () => abrirEspecificaciones(id));
+    });
+  }
+
+  document.getElementById("btnCerrarSpecs").addEventListener("click", cerrarEspecificaciones);
+  document.getElementById("specsModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "specsModalBackdrop") cerrarEspecificaciones();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarEspecificaciones(); });
+
+  renderCatalogo();
+</script>
+</body>
+</html>
