@@ -235,6 +235,12 @@ nav button.nav-cat-btn.active{
 .precio-final{
   font-family:'Sora',system-ui,sans-serif; font-size:1.22rem; font-weight:800; color:#fff;
 }
+.precio-final.sin-stock{
+  color:#F87171;
+  font-size:1.05rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
 .btn-consultar{
   margin-top:14px; display:inline-block; text-align:center;
   background:var(--grad); color:#04121F; font-family:'Sora',system-ui,sans-serif;
@@ -504,7 +510,7 @@ footer{
       categoria: "placas-video",
       etiqueta: "Placas de Video · Alta gama",
       resumen: "Diseñado para ofrecer una experiencia fluida con alta tasa de cuadros (FPS) en resolución 1440p (2K) y máxima velocidad en flujos de trabajo pesados como renderizado 3D y edición de video.",
-      precioBase: SIN STOCK,
+      precioBase: "SIN STOCK",
       imagen: "img/rtx-5070-12gb.jpeg",
       especificaciones: {
         descripcion: "Combo ASUS con RTX 5070 Prime OC 12GB GDDR7 y fuente ASUS Prime 750B 750W 80+ Bronze, ideal para gaming exigente, streaming y creación.",
@@ -589,8 +595,18 @@ footer{
       : PRODUCTOS.filter(p => p.categoria === seccion);
 
     grid.innerHTML = lista.map(prod => {
-      const precioFinal = obtenerPrecioFinal(prod.precioBase);
-      const msg = encodeURIComponent(`Hola! Quiero consultar por ${prod.nombre} (${formatoARS.format(precioFinal)})`);
+      const tienePrecioNumerico = typeof prod.precioBase === "number" && !Number.isNaN(prod.precioBase);
+      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(prod.precioBase) : null;
+      const textoPrecio = tienePrecioNumerico
+        ? formatoARS.format(precioFinal)
+        : String(prod.precioBase || "SIN STOCK");
+      const etiquetaPrecio = tienePrecioNumerico ? "Precio" : "Estado";
+      const clasePrecio = tienePrecioNumerico ? "precio-final" : "precio-final sin-stock";
+      const textoConsulta = tienePrecioNumerico
+        ? `Hola! Quiero consultar por ${prod.nombre} (${textoPrecio})`
+        : `Hola! Quiero consultar disponibilidad por ${prod.nombre} (${textoPrecio})`;
+      const msg = encodeURIComponent(textoConsulta);
+
       return `
         <article class="card-prod">
           <div>
@@ -606,8 +622,8 @@ footer{
           </div>
           <div>
             <div class="precio-box">
-              <span class="precio-etiqueta">Precio</span>
-              <span class="precio-final">${formatoARS.format(precioFinal)}</span>
+              <span class="precio-etiqueta">${etiquetaPrecio}</span>
+              <span class="${clasePrecio}">${textoPrecio}</span>
             </div>
             <a class="btn-consultar" href="https://wa.me/5493516953057?text=${msg}" target="_blank" rel="noopener">
               Consultar por WhatsApp
