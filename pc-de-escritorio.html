@@ -326,6 +326,8 @@ footer{
   const FACTOR_PRECIO = 1.25;
 
   // Usá condicion: "nueva" o condicion: "reacondicionada" en cada equipo
+  // Si precioBase es un número (ej: 300000), se calcula precioBase * FACTOR_PRECIO (1.25).
+  // Si no hay stock, poné precioBase: "SIN STOCK".
   const PRODUCTOS = [
     {
       id: "pc-nueva-ryzen-3-3200g",
@@ -333,8 +335,8 @@ footer{
       condicion: "nueva",
       etiqueta: "PC de Escritorio · Nueva",
       resumen: "Equipo nuevo con AMD Ryzen 3 3200G, 16 GB DDR4 y motherboard A520, ideal para uso básico en hogar, oficina o estudio.",
-      precioBase: "640000",
-      imagen: "img/pc_ste_ryzen3.jpg",
+      precioBase: 300000,
+      imagen: "img/pc_ste_ryzen3.jpeg",
       especificaciones: {
         descripcion: "PC de escritorio con procesador AMD Ryzen 3 3200G, 16 GB de memoria RAM DDR4 y motherboard chipset A520. Compatible con Windows 11 (sistema operativo no incluido).",
         principales: [
@@ -375,7 +377,7 @@ footer{
   });
 
   function obtenerPrecioFinal(precioBase) {
-    return Math.round(precioBase * FACTOR_PRECIO);
+    return Math.round(Number(precioBase) * FACTOR_PRECIO);
   }
 
   function renderListaItems(items) {
@@ -417,8 +419,9 @@ footer{
     }
 
     grid.innerHTML = lista.map(prod => {
-      const tienePrecioNumerico = typeof prod.precioBase === "number" && !Number.isNaN(prod.precioBase);
-      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(prod.precioBase) : null;
+      const precioNum = Number(prod.precioBase);
+      const tienePrecioNumerico = prod.precioBase !== "" && prod.precioBase !== null && prod.precioBase !== undefined && !Number.isNaN(precioNum);
+      const precioFinal = tienePrecioNumerico ? obtenerPrecioFinal(precioNum) : null;
       const textoPrecio = tienePrecioNumerico ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
       const etiquetaPrecio = tienePrecioNumerico ? "Precio" : "Estado";
       const clasePrecio = tienePrecioNumerico ? "precio-final" : "precio-final sin-stock";
