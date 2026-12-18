@@ -158,6 +158,24 @@ nav a.active{
 .card-prod h3{ margin:0 0 6px; font-family:'Sora',system-ui,sans-serif; font-size:1.05rem; }
 .card-prod p{ margin:0 0 12px; color:var(--muted); font-size:.88rem; }
 
+.variant-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-bottom:12px;
+}
+.variant-row label{
+  font-size:.8rem; color:var(--muted); font-weight:600;
+}
+.variant-select{
+  background:#0D1629;
+  border:1px solid var(--border-strong);
+  color:var(--text);
+  border-radius:10px;
+  padding:6px 10px;
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:.84rem;
+  cursor:pointer;
+}
+
 .btn-specs{
   margin-bottom:14px;
   background:rgba(34,211,238,.08);
@@ -372,21 +390,21 @@ footer{
     },
     {
       id: "cel-ejemplo-3",
-      nombre: "Cable USB-A a USB-C Carga Rápida Blackwatt Labs (2 m)",
+      nombre: "Cable USB-A a USB-C Carga Rápida Blackwatt Labs",
       etiqueta: "Accesorios · Cables",
-      resumen: "Cable negro de carga rápida y datos USB-A a USB-C de 2 metros, hasta 20 W y 10 Gbps.",
+      resumen: "Cable negro de carga rápida y datos USB-A a USB-C (largo opcional: 1 m o 2 m), hasta 20 W y 10 Gbps.",
+      largosDisponibles: ["A confirmar", "1 m", "2 m"],
       precioBase: "SIN STOCK",
       imagen: "img/Cable-USB-A-USB-C.jpeg",
       especificaciones: {
-        descripcion: "Cable USB-A a USB-C de carga rápida marca Blackwatt Labs en color negro, con 2 metros de largo, potencia máxima de 20 W y transferencia de datos de hasta 10 Gbps.",
+        descripcion: "Cable USB-A a USB-C de carga rápida marca Blackwatt Labs en color negro, disponible en largo opcional de 1 m o 2 m según stock, con potencia máxima de 20 W y transferencia de datos de hasta 10 Gbps.",
         principales: [
           ["Marca del cable", "Blackwatt Labs"],
-          ["Modelo del cable", "2 metros"],
+          ["Largo del cable", "Opcional: 1 m o 2 m (según disponibilidad)"],
           ["Conector de entrada", "USB Tipo A"],
           ["Conector de salida", "USB Tipo C"],
           ["Tipo de cable de datos", "10 Gbps"],
           ["Color", "Negro"],
-          ["Largo del cable", "2 m"],
           ["Potencia máxima de carga", "20 W"]
         ]
       }
@@ -420,6 +438,17 @@ footer{
     return `<ul class="specs-lista">${
       items.map(([label, val]) => `<li><strong>${label}:</strong> ${val}</li>`).join("")
     }</ul>`;
+  }
+
+  function construirUrlWhatsApp(prod, largoElegido = "") {
+    const enStock = tieneStockNumerico(prod);
+    const precioFinal = enStock ? obtenerPrecioFinal(prod) : null;
+    const textoPrecio = enStock ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
+    const detalleLargo = largoElegido && largoElegido !== "A confirmar" ? ` - largo ${largoElegido}` : "";
+    const textoConsulta = enStock
+      ? `Hola! Quiero consultar por ${prod.nombre}${detalleLargo} (${textoPrecio})`
+      : `Hola! Quiero consultar disponibilidad por ${prod.nombre}${detalleLargo} (${textoPrecio})`;
+    return `https://wa.me/5493513139253?text=${encodeURIComponent(textoConsulta)}`;
   }
 
   function abrirEspecificaciones(prodId) {
@@ -463,10 +492,17 @@ footer{
       const textoPrecio = enStock ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
       const etiquetaPrecio = enStock ? "Precio" : "Estado";
       const clasePrecio = enStock ? "precio-final" : "precio-final sin-stock";
-      const textoConsulta = enStock
-        ? `Hola! Quiero consultar por ${prod.nombre} (${textoPrecio})`
-        : `Hola! Quiero consultar disponibilidad por ${prod.nombre} (${textoPrecio})`;
-      const msg = encodeURIComponent(textoConsulta);
+      const tieneLargos = Array.isArray(prod.largosDisponibles) && prod.largosDisponibles.length > 0;
+      const largoInicial = tieneLargos ? prod.largosDisponibles[0] : "";
+
+      const selectorLargo = tieneLargos
+        ? `<div class="variant-row">
+             <label for="largo-${prod.id}">Largo (opcional)</label>
+             <select class="variant-select" id="largo-${prod.id}" data-prod-id="${prod.id}">
+               ${prod.largosDisponibles.map(l => `<option value="${l}">${l}</option>`).join("")}
+             </select>
+           </div>`
+        : "";
 
       return `
         <article class="card-prod">
@@ -475,6 +511,7 @@ footer{
             <span class="badge-gama">${prod.etiqueta}</span>
             <h3>${prod.nombre}</h3>
             <p>${prod.resumen}</p>
+            ${selectorLargo}
             <button type="button" class="btn-specs" data-prod-id="${prod.id}">Especificaciones técnicas</button>
           </div>
           <div>
@@ -482,11 +519,21 @@ footer{
               <span class="precio-etiqueta">${etiquetaPrecio}</span>
               <span class="${clasePrecio}">${textoPrecio}</span>
             </div>
-            <a class="btn-consultar" href="https://wa.me/5493513139253?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn-consultar" id="wa-${prod.id}" href="${construirUrlWhatsApp(prod, largoInicial)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
           </div>
         </article>
       `;
     }).join("");
+
+    document.querySelectorAll(".variant-select").forEach(sel => {
+      sel.addEventListener("change", () => {
+        const prod = PRODUCTOS.find(p => p.id === sel.dataset.prodId);
+        const link = document.getElementById(`wa-${sel.dataset.prodId}`);
+        if (prod && link) {
+          link.href = construirUrlWhatsApp(prod, sel.value);
+        }
+      });
+    });
 
     document.querySelectorAll(".btn-specs").forEach(btn => {
       const id = btn.dataset.prodId;
