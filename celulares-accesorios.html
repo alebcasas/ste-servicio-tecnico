@@ -326,7 +326,8 @@ footer{
   const FACTOR_PRECIO = 1.25;
 
   // Si precioBase es un número, se calcula precioBase * FACTOR_PRECIO (1.25) y cuenta como "con-stock".
-  // Si no hay stock o el valor depende del modelo, poné precioBase: "SIN STOCK" o "Varia según el modelo".
+  // Si el producto define precioFinal numérico, se usa ese valor directo sin multiplicar.
+  // Si no hay stock, poné precioBase: "SIN STOCK" y cuenta como "sin-stock".
   const PRODUCTOS = [
     {
       id: "cel-ejemplo-1",
@@ -350,7 +351,8 @@ footer{
       nombre: "Templado 9D",
       etiqueta: "Accesorios · Protección",
       resumen: "Vidrio templado 9D de cobertura completa para proteger la pantalla contra rayones, golpes e impactos cotidianos.",
-      precioBase: "Varia según el modelo",
+      precioBase: 5000,
+      precioFinal: 5000,
       imagen: "img/templado-9d.jpeg",
       especificaciones: {
         descripcion: "TEMPLADO 9D\n\nProtegé la pantalla de tu celular con el clásico vidrio templado 9D. Su diseño de cobertura completa ayuda a proteger la pantalla frente a rayones, golpes e impactos del uso diario, manteniendo una excelente sensibilidad táctil y calidad de imagen.\n\n✔ Cobertura completa de la pantalla.\n✔ Protección contra rayones y golpes cotidianos.\n✔ Excelente transparencia y respuesta táctil.\n✔ Ajuste preciso para tu dispositivo.",
@@ -386,11 +388,17 @@ footer{
     style: "currency", currency: "ARS", maximumFractionDigits: 0
   });
 
-  function obtenerPrecioFinal(precioBase) {
-    return Math.round(Number(precioBase) * FACTOR_PRECIO);
+  function obtenerPrecioFinal(prod) {
+    if (typeof prod.precioFinal === "number" && !Number.isNaN(prod.precioFinal) && prod.precioFinal > 0) {
+      return Math.round(prod.precioFinal);
+    }
+    return Math.round(Number(prod.precioBase) * FACTOR_PRECIO);
   }
 
   function tieneStockNumerico(prod) {
+    if (typeof prod.precioFinal === "number" && !Number.isNaN(prod.precioFinal) && prod.precioFinal > 0) {
+      return true;
+    }
     const num = Number(prod.precioBase);
     return prod.precioBase !== "" &&
       prod.precioBase !== null &&
@@ -442,7 +450,7 @@ footer{
 
     grid.innerHTML = lista.map(prod => {
       const enStock = tieneStockNumerico(prod);
-      const precioFinal = enStock ? obtenerPrecioFinal(prod.precioBase) : null;
+      const precioFinal = enStock ? obtenerPrecioFinal(prod) : null;
       const textoPrecio = enStock ? formatoARS.format(precioFinal) : String(prod.precioBase || "SIN STOCK");
       const etiquetaPrecio = enStock ? "Precio" : "Estado";
       const clasePrecio = enStock ? "precio-final" : "precio-final sin-stock";
