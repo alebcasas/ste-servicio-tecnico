@@ -326,7 +326,7 @@ footer{
   const FACTOR_PRECIO = 1.25;
 
   // Si precioBase es un número, se calcula precioBase * FACTOR_PRECIO (1.25) y cuenta como "con-stock".
-  // Si no hay stock, poné precioBase: "SIN STOCK" y cuenta como "sin-stock".
+  // Si no hay stock o el valor depende del modelo, poné precioBase: "SIN STOCK" o "Varia según el modelo".
   const PRODUCTOS = [
     {
       id: "cel-ejemplo-1",
@@ -347,17 +347,19 @@ footer{
     },
     {
       id: "cel-ejemplo-2",
-      nombre: "Vidrio Templado 9D + Funda (Ejemplo)",
+      nombre: "Templado 9D",
       etiqueta: "Accesorios · Protección",
-      resumen: "Reemplazá este ejemplo por protectores de pantalla, hidrogel o fundas disponibles.",
-      precioBase: 10000,
-      imagen: "img/cel-proteccion-ejemplo.jpeg",
+      resumen: "Vidrio templado 9D de cobertura completa para proteger la pantalla contra rayones, golpes e impactos cotidianos.",
+      precioBase: "Varia según el modelo",
+      imagen: "img/templado-9d.jpeg",
       especificaciones: {
-        descripcion: "Kit orientativo de protección para pantalla y carcasa. Confirmar compatibilidad exacta de modelo y cámara.",
+        descripcion: "TEMPLADO 9D\n\nProtegé la pantalla de tu celular con el clásico vidrio templado 9D. Su diseño de cobertura completa ayuda a proteger la pantalla frente a rayones, golpes e impactos del uso diario, manteniendo una excelente sensibilidad táctil y calidad de imagen.\n\n✔ Cobertura completa de la pantalla.\n✔ Protección contra rayones y golpes cotidianos.\n✔ Excelente transparencia y respuesta táctil.\n✔ Ajuste preciso para tu dispositivo.",
         principales: [
-          ["Tipo", "Protector + funda"],
-          ["Compatibilidad", "A completar"],
-          ["Terminación", "Brillo / Anti-huella"]
+          ["Tipo", "Vidrio templado 9D"],
+          ["Cobertura", "Completa de pantalla"],
+          ["Protección", "Rayones, golpes e impactos cotidianos"],
+          ["Sensibilidad y calidad", "Excelente respuesta táctil y transparencia"],
+          ["Compatibilidad", "Ajuste preciso según modelo"]
         ]
       }
     },
