@@ -283,9 +283,9 @@ footer{
 
 <main class="container">
   <section class="cat-panel">
-    <h2>Discos</h2>
+    <h2>¿Qué tener en cuenta al elegir un <span class="grad-text">disco</span>?</h2>
     <p>
-      Cargá acá tus SSD y HDD. Podés usar números en <code>precioBase</code> o <code>"SIN STOCK"</code> cuando no haya disponibilidad.
+      El almacenamiento define la velocidad con la que arranca tu equipo y la capacidad disponible para tus archivos. Los <strong>SSD</strong> (SATA 2.5" o M.2 NVMe) son ideales para el sistema operativo, programas y juegos gracias a sus tiempos de carga mucho más rápidos, mientras que los <strong>HDD</strong> ofrecen gran capacidad a menor costo para respaldos, fotos, videos y videovigilancia. Verificá siempre el formato y la interfaz compatible con tu PC o notebook.
     </p>
   </section>
 
@@ -303,7 +303,7 @@ footer{
 </div>
 
 <footer>
-  <p><strong>Servicio Técnico Especializado en Córdoba</strong> · López y Planes 4068, Altamira</p>
+  <p><strong>STE Servicio Técnico Especializado en Córdoba</strong> · López y Planes 4068, Altamira</p>
   <p>© 2026 · Consultas al 📞 351 6953057 / 351 3139253</p>
 </footer>
 
@@ -313,16 +313,99 @@ footer{
   const PRODUCTOS = [
     {
       id: "disco-ejemplo-1",
-      nombre: "SSD 480GB / 500GB (Ejemplo)",
-      etiqueta: "Discos · SSD",
-      resumen: "Reemplazá este modelo de ejemplo por los discos que tengas en stock.",
-      precioBase: "SIN STOCK",
-      imagen: "img/disco-ejemplo.jpeg",
+      nombre: "Disco Duro HDD 2TB Western Digital WD Sata III Purple 2tb",
+      etiqueta: "HDD · 3.5\" · SATA III 6 Gb/s · 2 TB",
+      resumen: "Disco rígido Western Digital Purple de 2 TB, formato 3.5 pulgadas, interfaz SATA III 6 Gb/s y caché de 64 MB.",
+      precioBase: 370000,
+      imagen: "img/WD-Purple-2TB.jpeg",
       especificaciones: {
-        descripcion: "Unidad de almacenamiento para sistema operativo o archivos.",
+        descripcion: "6 Gb/s · 3.5 pulgadas · 2 TB · 64 MB. Disco duro Western Digital Purple pensado para almacenamiento de alto volumen y grabación continua.",
         principales: [
-          ["Capacidad", "480 GB / 500 GB"],
-          ["Formato", "2.5\" SATA / M.2 NVMe"],
+          ["Marca / Línea", "Western Digital WD Purple"],
+          ["Tipo", "Disco Duro HDD"],
+          ["Capacidad", "2 TB"],
+          ["Formato", "3.5 pulgadas"],
+          ["Interfaz", "SATA III (6 Gb/s)"],
+          ["Caché", "64 MB"]
+        ]
+      }
+    },
+    {
+      id: "disco-ejemplo-2",
+      nombre: "Disco Modelo 2 (Ejemplo)",
+      etiqueta: "Discos · SSD / HDD",
+      resumen: "Reemplazá este espacio por el segundo disco que quieras agregar al catálogo.",
+      precioBase: "SIN STOCK",
+      imagen: "img/disco-ejemplo-2.jpeg",
+      especificaciones: {
+        descripcion: "Descripción del disco modelo 2.",
+        principales: [
+          ["Capacidad", "A definir"],
+          ["Formato", "2.5\" SATA / M.2 NVMe / 3.5\""],
+          ["Uso", "PC / Notebook"]
+        ]
+      }
+    },
+    {
+      id: "disco-ejemplo-3",
+      nombre: "Disco Modelo 3 (Ejemplo)",
+      etiqueta: "Discos · SSD / HDD",
+      resumen: "Reemplazá este espacio por el tercer disco que quieras agregar al catálogo.",
+      precioBase: "SIN STOCK",
+      imagen: "img/disco-ejemplo-3.jpeg",
+      especificaciones: {
+        descripcion: "Descripción del disco modelo 3.",
+        principales: [
+          ["Capacidad", "A definir"],
+          ["Formato", "2.5\" SATA / M.2 NVMe / 3.5\""],
+          ["Uso", "PC / Notebook"]
+        ]
+      }
+    },
+    {
+      id: "disco-ejemplo-4",
+      nombre: "Disco Modelo 4 (Ejemplo)",
+      etiqueta: "Discos · SSD / HDD",
+      resumen: "Reemplazá este espacio por el cuarto disco que quieras agregar al catálogo.",
+      precioBase: "SIN STOCK",
+      imagen: "img/disco-ejemplo-4.jpeg",
+      especificaciones: {
+        descripcion: "Descripción del disco modelo 4.",
+        principales: [
+          ["Capacidad", "A definir"],
+          ["Formato", "2.5\" SATA / M.2 NVMe / 3.5\""],
+          ["Uso", "PC / Notebook"]
+        ]
+      }
+    },
+    {
+      id: "disco-ejemplo-5",
+      nombre: "Disco Modelo 5 (Ejemplo)",
+      etiqueta: "Discos · SSD / HDD",
+      resumen: "Reemplazá este espacio por el quinto disco que quieras agregar al catálogo.",
+      precioBase: "SIN STOCK",
+      imagen: "img/disco-ejemplo-5.jpeg",
+      especificaciones: {
+        descripcion: "Descripción del disco modelo 5.",
+        principales: [
+          ["Capacidad", "A definir"],
+          ["Formato", "2.5\" SATA / M.2 NVMe / 3.5\""],
+          ["Uso", "PC / Notebook"]
+        ]
+      }
+    },
+    {
+      id: "disco-ejemplo-6",
+      nombre: "Disco Modelo 6 (Ejemplo)",
+      etiqueta: "Discos · SSD / HDD",
+      resumen: "Reemplazá este espacio por el sexto disco que quieras agregar al catálogo.",
+      precioBase: "SIN STOCK",
+      imagen: "img/disco-ejemplo-6.jpeg",
+      especificaciones: {
+        descripcion: "Descripción del disco modelo 6.",
+        principales: [
+          ["Capacidad", "A definir"],
+          ["Formato", "2.5\" SATA / M.2 NVMe / 3.5\""],
           ["Uso", "PC / Notebook"]
         ]
       }
